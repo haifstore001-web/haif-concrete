@@ -108,7 +108,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div style="display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
 <div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><template data-sc-for list="{{t.nav}}" as="n" hint-placeholder-count="7"><a href="{{n.href}}">{{n.l}}</a></template></div>
 <button type="button" onClick="{{toggle}}" aria-label="{{t.switchLabel}}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span style="font-family: {{sf}}">{{t.switch}}</span></button>
-<a class="btn" href="#contact" style="background: #1F4FE0; padding: 12px 24px; border-radius: 999px; font-weight: 600">{{t.quote}}</a>
 </div>
 </div>
 </nav>
@@ -117,11 +116,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <span class="rise d1" style="align-self: flex-start; border: 1px solid rgba(157,184,255,.4); color: #9DB8FF; padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">{{t.kicker}}</span>
 <h1 class="rise d2" style="margin: 0; font-family: {{hf}}; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: {{hlh}}; letter-spacing: {{track}}">{{t.h1a}}<br><span style="color: #6F95FF">{{t.h1b}}</span></h1>
 <p class="rise d3" style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.lead}}</p>
-<div class="rise d4" style="display: flex; flex-wrap: wrap; gap: 16px">
-<a class="btn" href="#contact" style="background: #1F4FE0; padding: 16px 32px; border-radius: 999px; font-weight: 600; font-size: 16px">{{t.cta1}}</a>
-<a class="btn" href="#products" style="border: 1px solid rgba(255,255,255,.35); padding: 16px 32px; border-radius: 999px; font-weight: 500; font-size: 16px">{{t.cta2}}</a>
-<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8z"></path><path d="M9 8.6c.3 2.9 3.4 6 6.3 6.4l1.2-1.4-1.9-1-1 .9c-1.2-.5-2.4-1.7-2.9-2.9l.9-1-1-1.9z"></path></svg>{{t.wa}}</a>
-</div>
 </div>
 <div class="rise d3" style="flex: 1 1 520px; min-width: 0; position: relative">
 <div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 56px 16px 68px; overflow: clip; background: radial-gradient(ellipse at 50% 62%, #163A85 0%, #0B2150 52%, #07152F 100%); border: 1px solid rgba(157,184,255,.28); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
@@ -142,10 +136,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </template>
 </div>
 </header>
-
-<div style="background: #1F4FE0; color: #FFFFFF; overflow: hidden; padding: 22px 0" aria-hidden="true">
-<div style="display: flex; width: max-content; animation: {{marquee}} 38s linear infinite; font-family: {{hf}}; font-weight: 700; font-size: 22px; white-space: nowrap"><span style="padding-inline-end: 56px">{{t.marquee}}</span><span style="padding-inline-end: 56px">{{t.marquee}}</span></div>
-</div>
 
 <section id="about" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div class="reveal" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -169,10 +159,10 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <template data-sc-for list="{{products}}" as="p" hint-placeholder-count="3">
-<a href="#contact" class="card glow reveal" style="background: #FFFFFF; color: #07152F; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div class="card reveal" style="background: #FFFFFF; color: #07152F; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div class="ph" style="aspect-ratio: 4 / 3; background: {{p.bg}}"><img src="{{p.img}}" alt="{{p.title}}" style="width: 100%; height: 100%; object-fit: {{p.fit}}; object-position: {{p.pos}}; box-sizing: border-box; padding: {{p.pad}}; display: block"></div>
-<div style="padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-size: 14px; font-weight: 600">{{p.tag}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 24px; font-weight: 700">{{p.title}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #4A5670">{{p.body}}</p><span style="margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.orderNow}} <span class="arrow" aria-hidden="true" style="--dx: {{dx}}; display: inline-block">{{arrowCh}}</span></span></div>
-</a>
+<div style="padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-size: 14px; font-weight: 600">{{p.tag}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 24px; font-weight: 700">{{p.title}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #4A5670">{{p.body}}</p></div>
+</div>
 </template>
 </div>
 </div>
@@ -370,16 +360,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{t.fields}}" as="fl" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{fl.l}}<input type="{{fl.type}}" style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"></label></template>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{t.typeL}}<select style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"><template data-sc-for list="{{t.types}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></template></select></label>
 <button class="btn" type="button" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">{{t.send}}</button>
-<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="grid-column: 1 / -1; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #FFFFFF; font-weight: 600; font-size: 16px">{{t.waSend}}</a>
 </form>
 </div>
 <div style="max-width: 1240px; margin: 96px auto 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #A9B6D2"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF" style="height: 56px; width: auto; display: block"><span>{{t.copy}}</span><span>{{t.country}}</span></div>
 </section>
 
-<div style="position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 45; display: flex; flex-direction: column; gap: 12px">
-<a class="fab" href="https://wa.me/966549532732" target="_blank" rel="noopener" aria-label="{{t.wa}}" style="width: 58px; height: 58px; border-radius: 999px; background: #1FA855; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px -12px rgba(0,0,0,.55)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8z"></path><path d="M9 8.6c.3 2.9 3.4 6 6.3 6.4l1.2-1.4-1.9-1-1 .9c-1.2-.5-2.4-1.7-2.9-2.9l.9-1-1-1.9z"></path></svg></a>
-<a class="fab" href="tel:+966549532732" aria-label="{{t.call}}" style="width: 58px; height: 58px; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px -12px rgba(0,0,0,.55)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
-</div>
 
 </div>
 </template>
@@ -537,20 +522,20 @@ class Component extends DCLogic {
         brand: 'مصنع هيف للخرسانة والبلك', parent: 'إحدى شركات هيف القابضة',
         nav: [{ l: 'من نحن', href: '#about' }, { l: 'منتجاتنا', href: '#products' }, { l: 'المعدات', href: '#equipment' }, { l: 'الهيكل التنظيمي', href: '#structure' }, { l: 'الجودة', href: '#quality' }, { l: 'الشهادات', href: '#certificates' }, { l: 'تواصل', href: '#contact' }],
         switch: 'English', switchLabel: 'Switch to English', quote: 'اطلب عرض سعر',
-        kicker: 'الدمام · الخبر · الظهران',
-        h1a: 'أساسٌ متين', h1b: 'لكل مشروع يُبنى ليبقى',
-        lead: 'منتج ومورّد للخرسانة الجاهزة والبلك في المنطقة الشرقية، نقدّم خدمات عالية الجودة تلبي احتياجات عملائنا وفق المواصفات والأنظمة المعتمدة.',
+        kicker: 'الدمام · المنطقة الشرقية',
+        h1a: 'مصنع هيف', h1b: 'للخرسانة الجاهزة والبلك',
+        lead: 'شركة هيف بن حسين بن سليم للخرسانة الجاهزة، إحدى شركات هيف القابضة، متخصصة في إنتاج وتوريد الخرسانة الجاهزة والبلك وخدمات الضخ في المنطقة الشرقية.',
         cta1: 'اطلب توريد الآن', cta2: 'استكشف منتجاتنا', engAlt: 'أحد منسوبي مصنع هيف بزي السلامة', isoShort: 'نظام إدارة جودة معتمد',
-        mixerTag: 'أسطولنا في الطريق إلى موقعك', mixerAlt: 'خلاطة خرسانة من أسطول مصنع هيف',
+        mixerTag: 'أسطول النقل', mixerAlt: 'خلاطة خرسانة من أسطول مصنع هيف',
         mixerFacts: [{ v: '٣٠', l: 'خلاطة' }, { v: '٩–١٣', l: 'م³ لكل خلاطة' }, { v: '١٠', l: 'مضخات' }],
         navLabel: 'القائمة الرئيسية', wa: 'تواصل عبر واتساب', waSend: 'أرسل طلبك عبر واتساب', call: 'اتصل بنا', orderNow: 'اطلب الآن',
-        prK: 'آلية التوريد', prH: 'من أول خلطة إلى آخر صبّة', prP: 'خطوات واضحة يتابعها فريقنا في كل طلب، حتى تصل الخرسانة إلى موقعك بالمواصفات المعتمدة وفي موعدها.',
+        prK: 'آلية التوريد', prH: 'مراحل التوريد', prP: 'تمر عملية التوريد بالمراحل الآتية.',
         steps: [
-          { n: '01', h: 'استلام الطلب', p: 'نحدد معك الكمية والصنف وموعد الصب وموقع المشروع.' },
-          { n: '02', h: 'تصميم الخلطة', p: 'تصميم الخلطة واعتمادها في مختبرنا وفق مواصفات المشروع.' },
-          { n: '03', h: 'الخلط المركزي', p: 'خلط في محطات سيكوما مع تبريد المواد للتحكم في حرارة الخرسانة.' },
-          { n: '04', h: 'النقل والضخ', p: 'خلاطات حديثة ومضخات ألمانية تصل إلى الأدوار العالية.' },
-          { n: '05', h: 'الفحص والمتابعة', p: 'فحص الهبوط والحرارة وأخذ العينات ومتابعة نتائج الكسر.' }
+          { n: '01', h: 'استلام الطلب', p: 'تحديد الكمية والصنف وموعد الصب وموقع المشروع.' },
+          { n: '02', h: 'تصميم الخلطة', p: 'تصميم الخلطة واعتمادها في مختبر المصنع وفق مواصفات المشروع.' },
+          { n: '03', h: 'الخلط المركزي', p: 'الخلط في المحطات المركزية مع التحكم في درجة حرارة الخرسانة.' },
+          { n: '04', h: 'النقل والضخ', p: 'النقل بالخلاطات والضخ في موقع المشروع.' },
+          { n: '05', h: 'الفحص والمتابعة', p: 'فحص الهبوط ودرجة الحرارة، وأخذ العينات ومتابعة نتائج الكسر.' }
         ],
         faqK: 'الأسئلة الشائعة', faqH: 'إجابات سريعة قبل أن تطلب', faqP: 'إذا لم تجد إجابتك هنا، تواصل مع فريق المبيعات مباشرة.',
         faq: [
@@ -563,14 +548,14 @@ class Component extends DCLogic {
         pourK: 'من الخلاطة إلى موقعك', pourH: 'خرسانة تصل كما صُمّمت', pourP: 'من لحظة التحميل في المصنع حتى آخر صبّة في موقعك، نتابع كل خلاطة لتصل الخرسانة بالمواصفات المعتمدة وفي الموعد المتفق عليه.',
         pourPts: ['التحكم في حرارة الخرسانة صيفاً بالتبريد', 'فحص الهبوط والحرارة لكل خلاطة قبل خروجها', 'أسطول حديث يغطي الدمام والخبر والظهران'],
         pourLoc: 'الدمام، المنطقة الشرقية', pourCap: 'في الطريق إلى أساس متين لمشروعك.', pourTags: '#هيف_للخرسانة  #الدمام  #خرسانة_جاهزة', truckAlt: 'خلاطة خرسانة من أسطول هيف',
-        certK: 'الشهادات والاعتمادات', certH: 'موثوقية موثّقة بشهادات رسمية واعتمادات مشاريع', certP: 'شهادات الجودة والتراخيص الحكومية واعتمادات الاستشاريين وخطابات الشكر من عملائنا. اضغط على أي شهادة لعرضها بحجم أكبر.', close: 'إغلاق',
+        certK: 'الشهادات والاعتمادات', certH: 'الشهادات والتراخيص واعتمادات المشاريع', certP: 'يمكن عرض أي شهادة بحجم أكبر بالضغط عليها.', close: 'إغلاق',
         certTabs: { all: 'الكل', q: 'الجودة والاعتماد', g: 'الشهادات الحكومية', p: 'اعتمادات المشاريع' },
         certs2: {
           c34: ['ISO 9001:2015', 'IAC — شهادة نظام إدارة الجودة'], c35: ['علامة الجودة', 'الهيئة السعودية للمواصفات والمقاييس والجودة'], c53: ['شهادات معايرة أجهزة المختبر', 'جهة معايرة معتمدة من IAS'], c95: ['تصاميم الخلطات الخرسانية', 'وفق منهجية ACI 211.1'], c33: ['ترخيص منشأة صناعية', 'وزارة الصناعة والثروة المعدنية'], c24: ['التصريح البيئي', 'المركز الوطني للرقابة على الالتزام البيئي'],
           c21: ['شهادة السجل التجاري', 'وزارة التجارة'], c23: ['رخصة النشاط التجاري', 'منصة بلدي'], c26: ['شهادة ضريبة القيمة المضافة', 'هيئة الزكاة والضريبة والجمارك'], c27: ['شهادة الزكاة', 'هيئة الزكاة والضريبة والجمارك'], c28: ['شهادة التوطين', 'وزارة الموارد البشرية والتنمية الاجتماعية'], c29: ['شهادة عضوية', 'الغرفة التجارية'], c30: ['شهادة التأمينات الاجتماعية', 'المؤسسة العامة للتأمينات الاجتماعية'],
           c42: ['اعتماد مورّد خرسانة', 'مشروع مدن — الاستشاري Egis'], c46: ['اعتماد التأهيل وتصميم الخلطات', 'مشروع لاغونا ريزيدنس، الخبر'], c49: ['خطاب شكر وتقدير', 'شركة مباني عطرة للمقاولات'], c50: ['خطاب شكر وتقدير', 'شركة مشاريع التطوير للتجارة والمقاولات']
         },
-        orgK: 'الهيكل التنظيمي', orgH: 'فريق واحد يدير كل مرحلة من الخلط إلى الصب', orgP: 'إدارات وأقسام متكاملة تحت إشراف مدير الفرع، تتابع الجودة والتشغيل والمعدات والصيانة لتصل خلطتك في موعدها وبمواصفاتها.',
+        orgK: 'الهيكل التنظيمي', orgH: 'الهيكل التنظيمي للمصنع', orgP: 'تعمل إدارات المصنع وأقسامه تحت إشراف مدير الفرع.',
         org: {
           topK: 'الإدارة العليا', top: 'مدير الفرع',
           acc: { h: 'مدير الحسابات', roles: ['مشغل بيانات', 'أمين الصندوق'] },
@@ -585,19 +570,19 @@ class Component extends DCLogic {
           ]
         },
         ring: 'الجودة · الالتزام · المتانة · السلامة · الكفاءة · التميز · الجودة · الالتزام · المتانة · السلامة ·',
-        stats: [{ to: 30, suf: '', l: 'خلاطة مرسيدس أكتروس بسعة ٩–١٣ م³' }, { to: 10, suf: '', l: 'مضخات شوينج وبوتزمايستر الألمانية' }, { to: 120, suf: 'طن', l: 'سعة شيلر التبريد من كارير' }, { to: 6, suf: '', l: 'سايلوهات أسمنت ومايكروسيليكا' }, { to: 17, suf: '+', l: 'شهادة واعتماد رسمي' }],
+        stats: [{ to: 30, suf: '', l: 'خلاطة مرسيدس أكتروس بسعة ٩–١٣ م³' }, { to: 10, suf: '', l: 'مضخات شوينج وبوتزمايستر الألمانية' }, { to: 120, suf: 'طن', l: 'سعة شيلر التبريد من كارير' }, { to: 6, suf: '', l: 'سايلوهات أسمنت ومايكروسيليكا' }, { to: 17, suf: '', l: 'شهادة واعتماد' }],
         marquee: 'خرسانة جاهزة ✦ بلك بمواصفات قياسية ✦ خدمة ضخ ✦ مختبر متكامل ✦ تبريد صيفي للخرسانة ✦ ورشة صيانة داخلية ✦',
         aboutK: 'المقدمة', aboutH: 'شركة هيف بن حسين بن سليم للخرسانة الجاهزة',
         aboutP: 'نحرص على تقديم خدمات عالية الجودة تلبي احتياجات عملاء المصنع وفق القوانين والأنظمة والمواصفات، ونلتزم بتطبيق نظام إدارة الجودة وتطويره المستمر بما يتوافق مع مواصفات الأيزو العالمية، مع دعم وتدريب جميع العاملين لتحقيق مستوى الكفاءة المطلوب.',
         msgK: 'رسالتنا', msgP: 'أن نساهم في تنفيذ أعمال وخدمات عالية الكفاءة والفعالية عبر رأس المال البشري المؤهل وبيئة عمل آمنة ومنتجة، مستخدمين أحدث التقنيات لتحقيق تطلعات عملائنا وطموح المساهمين ومنسوبي الشركة.',
         plantAlt: 'محطة الخلط في مصنع هيف بالدمام', pourAlt: 'صب الخرسانة الجاهزة', batchAlt: 'محطة خلط مركزية بسايلوهات متعددة',
-        prodK: 'منتجاتنا وخدماتنا', prodH: 'كل ما يحتاجه موقعك من مصدر واحد', prodP: 'خرسانة جاهزة وبلك وخدمة ضخ، بإشراف فريق متكامل ذي خبرة طويلة.',
+        prodK: 'المنتجات والخدمات', prodH: 'المنتجات والخدمات', prodP: 'الخرسانة الجاهزة، والبلك الخرساني، وخدمة الضخ.',
         products: [
           { tag: 'أصناف أ، ب، ج', title: 'الخرسانة الجاهزة', body: 'خلطات مصممة وفق مواصفات المشروع المعتمدة، حاصلة على علامة الجودة من الهيئة السعودية للمواصفات.' },
-          { tag: 'إنتاج المصنع', title: 'البلك الخرساني', body: 'بلك بمواصفات قياسية يُنتج داخل المصنع ويورَّد بالكميات المطلوبة لمشاريعكم.' },
-          { tag: 'بأطوال مختلفة', title: 'خدمة الضخ', body: 'مضخات ألمانية حديثة تصل إلى الأدوار العالية والمواقع المعقدة.' }
+          { tag: 'إنتاج المصنع', title: 'البلك الخرساني', body: 'بلك خرساني بمواصفات قياسية من إنتاج المصنع.' },
+          { tag: 'بأطوال مختلفة', title: 'خدمة الضخ', body: 'مضخات ألمانية بأطوال مختلفة.' }
         ],
-        eqK: 'المعدات', eqH: 'مصنع مجهّز ليصل في الموعد، كل مرة', eqP: 'من الخلط المركزي إلى الضخ في الموقع، معدات حديثة بمواصفات عالمية تحت إشرافنا المباشر.',
+        eqK: 'المعدات', eqH: 'معدات المصنع', eqP: 'معدات الخلط والتخزين والنقل والضخ والفحص.',
         equip: [
           { n: '01', h: 'خلاطتان مركزيتان سيكوما', p: 'إيطالية توين شفت، سعة كل منها ٣ م³.' },
           { n: '02', h: '٩ خانات للبحص والرمل', p: 'بعوازل حرارة ومضخات رش مياه للحفاظ على البرودة والنظافة.' },
@@ -609,9 +594,9 @@ class Component extends DCLogic {
           { n: '08', h: '٣٠ خلاطة مرسيدس أكتروس', p: 'حديثة بحمولة تتراوح من ٩ إلى ١٣ م³.' },
           { n: '09', h: '١٠ مضخات ألمانية', p: 'من شوينج وبوتزمايستر بموديلات حديثة وأطوال مختلفة.' }
         ],
-        galK: 'من داخل المصنع', galH: 'جولة في مواقعنا ومعداتنا',
-        qK: 'ضبط الجودة', qH: 'مواصفاتك تُفحص قبل أن تُصب',
-        qP: 'نقدّم لعملائنا أفضل الخلطات الخرسانية والبلك المطابقة لأعلى المعايير والمواصفات بإشراف فريق متكامل ذي خبرة طويلة وكفاءة عالية.',
+        galK: 'المصنع', galH: 'صور من المصنع',
+        qK: 'ضبط الجودة', qH: 'إجراءات ضبط الجودة',
+        qP: 'يطبّق المصنع إجراءات فحص للمواد الخام والخلطات والعينات وفق المواصفات المعتمدة.',
         qSteps: [
           { n: '١', p: 'مراقبة جودة المواد الخام وفحصها في مختبراتنا، مع اختبارات دورية وتحليل دائم للنتائج وتقارير شهرية.' },
           { n: '٢', p: 'التحقق من كل خلاطة قبل خروجها من المصنع، وفحص العينات للتحكم في الهبوط ودرجة الحرارة.' },
@@ -624,7 +609,7 @@ class Component extends DCLogic {
           { h: 'ASTM C94', p: 'المواصفة المرجعية للخرسانة الجاهزة' },
           { h: 'ACI 211.1', p: 'منهجية تصميم الخلطات الخرسانية' }
         ],
-        valK: 'قيمنا', valH: 'ما نلتزم به في كل مشروع',
+        valK: 'قيمنا', valH: 'القيم المؤسسية',
         values: [
           { n: '01', h: 'الأخلاق', p: 'نلتمس النزاهة والخلق الشريف في كل أعمالنا.' },
           { n: '02', h: 'الصدق والالتزام', p: 'الصدق في التعامل والالتزام بما نصّت عليه العقود بدقة تامة.' },
@@ -635,30 +620,30 @@ class Component extends DCLogic {
         visK: 'رؤيتنا', visP: 'أن نكون الخيار الأول والمستدام لحلول الخرسانة الجاهزة، والخيار الأمثل في تكامل الخدمات وجودة المنتج، وصولاً إلى قمة رواد مصانع الخرسانة الجاهزة في المملكة.',
         objK: 'أهدافنا',
         objectives: ['تأمين أفضل المواد الأساسية لصناعة الخرسانة التي تُظهر الجودة العالية لمنتجنا.', 'تعزيز الابتكار ورفع مستوى خدمة العملاء بالالتزام بالمواعيد والمواصفات.', 'التطوير المستمر لكفاءة نظام إدارة الجودة وخدمة كبرى شركات المقاولات.', 'توفير الحلول المناسبة بكفاءة عالية وتأمين أسطول من المضخات والخلاطات الجديدة.'],
-        cK: 'تواصل معنا', cH: 'جاهزون لتوريد مشروعك القادم', cP: 'أرسل تفاصيل الطلب وسيتواصل معك فريق المبيعات بعرض سعر وجدول توريد.',
+        cK: 'التواصل', cH: 'طلب عرض سعر', cP: 'لطلب عرض سعر يُرجى تعبئة النموذج، وسيتواصل معكم قسم المبيعات.',
         addr: 'شارع ٣٥ب، حي الخدمات المساندة، الدمام ٣٤٣٥٤', phoneL: 'الهاتف:', mailL: 'البريد:',
         fields: [{ l: 'الاسم', type: 'text' }, { l: 'الجهة / الشركة', type: 'text' }, { l: 'رقم الجوال', type: 'tel' }, { l: 'الكمية التقريبية (م³)', type: 'text' }, { l: 'موقع المشروع', type: 'text' }],
-        typeL: 'نوع الطلب', types: ['خرسانة جاهزة', 'بلك', 'خرسانة مع خدمة ضخ'], send: 'إرسال طلب عرض السعر',
+        typeL: 'نوع الطلب', types: ['خرسانة جاهزة', 'بلك', 'خرسانة مع خدمة ضخ'], send: 'إرسال الطلب',
         copy: '© ٢٠٢٦ شركة هيف بن حسين بن سليم للخرسانة الجاهزة — هيف القابضة', country: 'الدمام، المملكة العربية السعودية'
       },
       en: {
         brand: 'Haif Concrete & Block Factory', parent: 'A Haif Holding company',
         nav: [{ l: 'About', href: '#about' }, { l: 'Products', href: '#products' }, { l: 'Equipment', href: '#equipment' }, { l: 'Structure', href: '#structure' }, { l: 'Quality', href: '#quality' }, { l: 'Certificates', href: '#certificates' }, { l: 'Contact', href: '#contact' }],
         switch: 'العربية', switchLabel: 'التبديل إلى العربية', quote: 'Request a quote',
-        kicker: 'Dammam · Khobar · Dhahran',
-        h1a: 'Solid foundations', h1b: 'for projects built to last',
-        lead: 'A producer and supplier of ready-mix concrete and blocks in the Eastern Province, delivering high-quality services that meet our customers’ needs under approved standards and regulations.',
+        kicker: 'Dammam · Eastern Province',
+        h1a: 'Haif Factory', h1b: 'for Ready-Mix Concrete and Blocks',
+        lead: 'Haif Bin Hussain Bin Saleem Ready Mix Concrete Co., a Haif Holding company, produces and supplies ready-mix concrete, blocks and pumping services in the Eastern Province.',
         cta1: 'Order a delivery', cta2: 'Explore our products', engAlt: 'A Haif team member in safety gear', isoShort: 'Certified quality management',
-        mixerTag: 'Our fleet, on its way to your site', mixerAlt: 'A concrete mixer truck from the Haif fleet',
+        mixerTag: 'Transport fleet', mixerAlt: 'A concrete mixer truck from the Haif fleet',
         mixerFacts: [{ v: '30', l: 'mixers' }, { v: '9–13', l: 'm³ per truck' }, { v: '10', l: 'pumps' }],
         navLabel: 'Main menu', wa: 'Chat on WhatsApp', waSend: 'Send your request on WhatsApp', call: 'Call us', orderNow: 'Order now',
-        prK: 'How we supply', prH: 'From the first batch to the final pour', prP: 'Clear steps our team follows on every order, so concrete reaches your site on spec and on time.',
+        prK: 'Supply process', prH: 'Supply stages', prP: 'Each supply order passes through the following stages.',
         steps: [
-          { n: '01', h: 'Order intake', p: 'We agree the volume, class, pour time and site location with you.' },
-          { n: '02', h: 'Mix design', p: 'The mix is designed and approved in our lab to your project specs.' },
-          { n: '03', h: 'Central batching', p: 'Batched in Sicoma plants with cooled materials to control concrete temperature.' },
-          { n: '04', h: 'Delivery & pumping', p: 'Modern mixer trucks and German pumps that reach high floors.' },
-          { n: '05', h: 'Testing & follow-up', p: 'Slump and temperature checks, sampling and crushing-test follow-up.' }
+          { n: '01', h: 'Order intake', p: 'Volume, class, pour date and project location are confirmed.' },
+          { n: '02', h: 'Mix design', p: 'The mix is designed and approved in the factory laboratory to project specifications.' },
+          { n: '03', h: 'Central batching', p: 'Batching in the central plants with concrete temperature control.' },
+          { n: '04', h: 'Transport and pumping', p: 'Delivery by mixer trucks and pumping on site.' },
+          { n: '05', h: 'Testing and follow-up', p: 'Slump and temperature tests, sampling and follow-up of crushing results.' }
         ],
         faqK: 'FAQ', faqH: 'Quick answers before you order', faqP: 'If your question is not here, contact our sales team directly.',
         faq: [
@@ -671,14 +656,14 @@ class Component extends DCLogic {
         pourK: 'From the mixer to your site', pourH: 'Concrete that arrives as designed', pourP: 'From loading at the plant to the last pour on your site, we track every truck so concrete arrives on spec and on schedule.',
         pourPts: ['Summer temperature control with chilling', 'Slump and temperature checks on every truck', 'A modern fleet covering Dammam, Khobar and Dhahran'],
         pourLoc: 'Dammam, Eastern Province', pourCap: 'On the way to a solid foundation for your project.', pourTags: '#HaifConcrete  #Dammam  #ReadyMix', truckAlt: 'A Haif fleet concrete mixer truck',
-        certK: 'Certificates & approvals', certH: 'Reliability backed by official certificates and project approvals', certP: 'Quality certificates, government licences, consultant approvals and letters of appreciation from our clients. Select any certificate to view it larger.', close: 'Close',
+        certK: 'Certificates & approvals', certH: 'Certificates, licences and project approvals', certP: 'Select any certificate to view it at full size.', close: 'Close',
         certTabs: { all: 'All', q: 'Quality & accreditation', g: 'Government certificates', p: 'Project approvals' },
         certs2: {
           c34: ['ISO 9001:2015', 'IAC — Quality management system'], c35: ['SASO Quality Mark', 'Saudi Standards, Metrology and Quality Org.'], c53: ['Lab calibration certificates', 'IAS-accredited calibration body'], c95: ['Concrete mix designs', 'Per ACI 211.1'], c33: ['Industrial facility licence', 'Ministry of Industry and Mineral Resources'], c24: ['Environmental permit', 'National Center for Environmental Compliance'],
           c21: ['Commercial registration', 'Ministry of Commerce'], c23: ['Commercial activity licence', 'Balady platform'], c26: ['VAT registration certificate', 'Zakat, Tax and Customs Authority'], c27: ['Zakat certificate', 'Zakat, Tax and Customs Authority'], c28: ['Saudization certificate', 'Ministry of Human Resources'], c29: ['Membership certificate', 'Chamber of Commerce'], c30: ['Social insurance certificate', 'GOSI'],
           c42: ['Concrete supplier approval', 'MODON project — consultant Egis'], c46: ['Prequalification & mix design approval', 'Laguna Residence, Al Khobar'], c49: ['Letter of appreciation', 'Atra Buildings Contracting Co.'], c50: ['Letter of appreciation', 'Mashariea Al Tatweer Trading & Contracting']
         },
-        orgK: 'Organizational structure', orgH: 'One team running every stage, from batching to pour', orgP: 'Integrated departments under the Branch Manager oversee quality, operations, equipment and maintenance, so your mix arrives on time and on spec.',
+        orgK: 'Organizational structure', orgH: 'Organizational structure of the factory', orgP: 'The factory departments operate under the supervision of the Branch Manager.',
         org: {
           topK: 'Senior management', top: 'Branch Manager',
           acc: { h: 'Accounts Manager', roles: ['Data operator', 'Cashier'] },
@@ -693,19 +678,19 @@ class Component extends DCLogic {
           ]
         },
         ring: 'QUALITY · COMMITMENT · DURABILITY · SAFETY · EFFICIENCY · EXCELLENCE · QUALITY · COMMITMENT · ',
-        stats: [{ to: 30, suf: '', l: 'Mercedes Actros mixers, 9–13 m³' }, { to: 10, suf: '', l: 'Schwing & Putzmeister German pumps' }, { to: 120, suf: 't', l: 'Carrier cooling chiller capacity' }, { to: 6, suf: '', l: 'Cement and microsilica silos' }, { to: 17, suf: '+', l: 'Official certificates & approvals' }],
+        stats: [{ to: 30, suf: '', l: 'Mercedes Actros mixers, 9–13 m³' }, { to: 10, suf: '', l: 'Schwing & Putzmeister German pumps' }, { to: 120, suf: 't', l: 'Carrier cooling chiller capacity' }, { to: 6, suf: '', l: 'Cement and microsilica silos' }, { to: 17, suf: '', l: 'Certificates and approvals' }],
         marquee: 'Ready-mix concrete ✦ Standard blocks ✦ Pumping service ✦ In-house laboratory ✦ Summer concrete cooling ✦ On-site workshop ✦',
         aboutK: 'Introduction', aboutH: 'Haif Bin Hussain Bin Saleem Ready Mix Concrete Co.',
         aboutP: 'We provide high-quality services that meet our customers’ needs in line with applicable laws, regulations and specifications. We apply and continuously develop our quality management system to international ISO standards, and we train and support every employee to reach the required level of efficiency.',
         msgK: 'Our message', msgP: 'To deliver highly efficient and effective works and services through qualified people and a safe, productive work environment, using the latest technologies to achieve the aspirations of our customers, shareholders and employees.',
         plantAlt: 'Batching plant at Haif’s Dammam factory', pourAlt: 'Pouring ready-mix concrete', batchAlt: 'Central batching plant with multiple silos',
-        prodK: 'Products & services', prodH: 'Everything your site needs, from one source', prodP: 'Ready-mix concrete, blocks and pumping, supervised by an experienced, integrated team.',
+        prodK: 'Products and services', prodH: 'Products and services', prodP: 'Ready-mix concrete, concrete blocks and pumping services.',
         products: [
           { tag: 'Classes A, B and C', title: 'Ready-mix concrete', body: 'Mixes designed to approved project specifications and licensed under the SASO Quality Mark.' },
-          { tag: 'Made in-house', title: 'Concrete blocks', body: 'Standard blocks produced at our plant and supplied in the quantities your project needs.' },
-          { tag: 'Multiple boom lengths', title: 'Pumping service', body: 'Modern German pumps that reach high floors and complex sites.' }
+          { tag: 'Factory production', title: 'Concrete blocks', body: 'Standard concrete blocks produced at the factory.' },
+          { tag: 'Multiple boom lengths', title: 'Pumping service', body: 'German pumps in various boom lengths.' }
         ],
-        eqK: 'Equipment', eqH: 'A plant built to arrive on time, every time', eqP: 'From central batching to on-site pumping: modern, world-class equipment under our direct supervision.',
+        eqK: 'Equipment', eqH: 'Factory equipment', eqP: 'Batching, storage, transport, pumping and testing equipment.',
         equip: [
           { n: '01', h: '2 Sicoma central mixers', p: 'Italian twin-shaft, 3 m³ capacity each.' },
           { n: '02', h: '9 gravel & sand pits', p: 'With heat insulators and water-spray pumps to keep materials cool and clean.' },
@@ -717,9 +702,9 @@ class Component extends DCLogic {
           { n: '08', h: '30 Mercedes Actros mixers', p: 'Modern trucks carrying 9 to 13 m³.' },
           { n: '09', h: '10 German pumps', p: 'Schwing and Putzmeister, modern models in various lengths.' }
         ],
-        galK: 'Inside the plant', galH: 'A look at our sites and equipment',
-        qK: 'Quality control', qH: 'Your specs are tested before they are poured',
-        qP: 'We offer the best concrete mixes and blocks, meeting the highest standards and specifications, under the supervision of an integrated, highly experienced team.',
+        galK: 'The factory', galH: 'Factory photographs',
+        qK: 'Quality control', qH: 'Quality control procedures',
+        qP: 'The factory applies testing procedures to raw materials, mixes and samples in accordance with approved specifications.',
         qSteps: [
           { n: '1', p: 'Raw materials are monitored and tested in our laboratory, with periodic tests, ongoing analysis and monthly reports.' },
           { n: '2', p: 'Every mixer is checked before it leaves the plant, and samples are tested for slump and temperature.' },
@@ -732,7 +717,7 @@ class Component extends DCLogic {
           { h: 'ASTM C94', p: 'Reference standard for ready-mixed concrete' },
           { h: 'ACI 211.1', p: 'Concrete mix design method' }
         ],
-        valK: 'Our values', valH: 'What we commit to on every project',
+        valK: 'Our values', valH: 'Corporate values',
         values: [
           { n: '01', h: 'Ethics', p: 'We seek integrity and good morals in all our actions.' },
           { n: '02', h: 'Honesty & commitment', p: 'Honest dealing and exact delivery of what our contracts state.' },
@@ -743,10 +728,10 @@ class Component extends DCLogic {
         visK: 'Our vision', visP: 'To be the first and sustainable choice for ready-mix concrete solutions — the best in service integration and product quality — and to stand among the Kingdom’s leading ready-mix concrete plants.',
         objK: 'Our objectives',
         objectives: ['Securing the best raw materials to reflect the high quality of our product.', 'Encouraging innovation and raising customer service through on-time, on-spec delivery.', 'Continuously improving our quality management system to serve major contractors.', 'Providing efficient solutions and a fleet of new pumps and mixers.'],
-        cK: 'Contact us', cH: 'Ready to supply your next project', cP: 'Send your order details and our sales team will reply with a quote and a delivery schedule.',
+        cK: 'Contact', cH: 'Request for quotation', cP: 'To request a quotation, please complete the form and the sales department will contact you.',
         addr: '35B Street, Al Khadamat Al Musanadah District, Dammam 34354', phoneL: 'Phone:', mailL: 'Email:',
         fields: [{ l: 'Name', type: 'text' }, { l: 'Company', type: 'text' }, { l: 'Mobile number', type: 'tel' }, { l: 'Approx. volume (m³)', type: 'text' }, { l: 'Project location', type: 'text' }],
-        typeL: 'Request type', types: ['Ready-mix concrete', 'Blocks', 'Concrete with pumping'], send: 'Send quote request',
+        typeL: 'Request type', types: ['Ready-mix concrete', 'Blocks', 'Concrete with pumping'], send: 'Submit request',
         copy: '© 2026 Haif Bin Hussain Bin Saleem Ready Mix Concrete Co. — Haif Holding', country: 'Dammam, Saudi Arabia'
       }
     };
