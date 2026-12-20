@@ -72,6 +72,18 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .fab{animation:floatin .8s cubic-bezier(.16,.8,.2,1) 1.2s both;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.fab:hover{transform:translateY(-4px) scale(1.05);color:#FFFFFF}
 .step-line{transform-origin:var(--org)}
 @media (max-width: 900px){.nav-links{display:none!important}}
+.ring-wrap{position:relative;height:440px;perspective:1500px;perspective-origin:50% 40%}
+.ring{position:absolute;inset:0;transform-style:preserve-3d;animation:ringspin 46s linear infinite}
+.ring-wrap:hover .ring,.ring-wrap:focus-within .ring{animation-play-state:paused}
+@keyframes ringspin{from{transform:translateZ(calc(var(--r) * -1)) rotateY(0deg)}to{transform:translateZ(calc(var(--r) * -1)) rotateY(-360deg)}}
+.ring .ring-item{position:absolute;left:50%;top:10px;width:190px;margin-left:-95px;transform:rotateY(var(--rot)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cert-grid{display:none}
+.vis-grid{padding-inline-end:300px}@media (max-width:1000px){.vis-grid{padding-inline-end:0}.sketch{display:none}}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.cert-grid{display:grid}.ring-wrap{display:none}}
+.sketch path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--dl)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@supports (animation-timeline: view()){.sketch path{animation:draw linear both;animation-timeline:view();animation-range:cover var(--s) cover var(--e)}}
+@media (prefers-reduced-motion:reduce){.sketch path{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -145,6 +157,34 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="reveal" style="flex: 1 1 440px; min-width: 0; position: relative; padding-bottom: 60px">
 <div class="ph unveil" style="width: 88%; aspect-ratio: 4 / 3; border-radius: 26px"><img class="par" src="assets/f8d47b5e62180b0549601cc8098e9131.jpg" alt="{{t.plantAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div class="ph" style="position: absolute; bottom: 0; inset-inline-end: 0; width: 44%; aspect-ratio: 1 / 1.05; border-radius: 22px; border: 8px solid #FFFFFF; box-shadow: 0 30px 60px -30px rgba(7,21,47,.5)"><img src="assets/7594ee9d79f46c43c4b522223c0a2b27.jpg" alt="{{t.pourAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+</section>
+
+<section id="pour" style="background: #FFFFFF; padding: 40px 32px 130px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.pourK}}</span>
+<h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.pourH}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.95; color: #4A5670">{{t.pourP}}</p>
+<template data-sc-for list="{{t.pourPts}}" as="o" hint-placeholder-count="3"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8; color: #07152F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4FE0" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; max-width: 560px; margin-inline: auto; position: relative">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 60% 40%, #16357A, #07152F 75%)">
+<img src="assets/1f343418a12d379c0d98dd882805b39f.jpg" alt="{{t.truckAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: screen; display: block">
+<img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="" style="position: absolute; top: 20px; inset-inline-start: 22px; height: 44px; width: auto; display: block">
+<i data-emit="1" style="position: absolute; left: 80%; top: 73%; width: 1px; height: 1px"></i>
+</div>
+<div style="padding: 26px 34% 30px 4px; display: flex; flex-direction: column; gap: 12px; direction: {{dir}}">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #07152F; display: grid; place-items: center; flex: none"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="" style="width: 38px; height: auto; display: block"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 16px">{{t.brand}}</span><span style="font-size: 13px; color: #4A5670">{{t.pourLoc}}</span></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #07152F">{{t.pourCap}}</p>
+<span style="font-size: 14px; color: #1F4FE0; font-weight: 600">{{t.pourTags}}</span>
+</div>
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #DDE4F3">
+<img src="assets/7594ee9d79f46c43c4b522223c0a2b27.jpg" alt="{{t.pourAlt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block">
+<i data-land="1" style="position: absolute; left: 80%; top: 72%; width: 1px; height: 1px"></i>
+</div>
+<canvas ref="{{pourRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+</div>
 </div>
 </section>
 
@@ -294,7 +334,17 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{certTabs}}" as="tb" hint-placeholder-count="4"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{tb.bd}}; background: {{tb.bg}}; color: {{tb.fg}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{tb.l}} <span style="opacity: .7; font-family: {{sfn}}">{{tb.n}}</span></button></template>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
+<div class="ring-wrap reveal" aria-label="{{t.certK}}" role="group">
+<div class="ring" style="--n: {{ringN}}; --r: {{ringR}}">
+<template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
+<button type="button" class="ring-item card glow" onClick="{{c.open}}" aria-label="{{c.aria}}" style="--rot: {{c.rot}}; text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.25); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF; font: inherit; cursor: zoom-in; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)">
+<span style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 10px; overflow: hidden; background: #FFFFFF"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
+<span style="font-family: {{hf}}; font-size: 14px; font-weight: 700; line-height: 1.5; padding: 0 4px 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{c.h}}</span>
+</button>
+</template>
+</div>
+</div>
+<div class="cert-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
 <template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
 <button type="button" class="card glow pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
 <span class="ph" style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(0,0,0,.8)"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
@@ -323,7 +373,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 
 <section style="position: relative; background: #1F4FE0; color: #FFFFFF; padding: 110px 32px; overflow: hidden">
 <img class="par" src="assets/18bdc88ad7ad8d598637c9e6b03e9e34.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: .22; mix-blend-mode: luminosity">
-<div style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px">
+<svg class="sketch" viewBox="0 0 400 610" aria-hidden="true" preserveAspectRatio="xMidYMax meet" style="position: absolute; bottom: 0; inset-inline-end: max(16px, calc(50% - 640px)); height: 92%; width: 300px; opacity: .6; fill: none; stroke: #FFFFFF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(255,255,255,.55))"><path d="M60 600 L60 150 L150 96 L196 138 L292 62 L344 124 L344 600" pathLength="1" style="--s: 0%; --e: 40%; --dl: 0.0s"></path><path d="M150 96 L150 600" pathLength="1" style="--s: 8%; --e: 42%; --dl: 0.08s"></path><path d="M292 62 L292 600" pathLength="1" style="--s: 12%; --e: 46%; --dl: 0.16s"></path><path d="M344 260 L386 238 L386 600" pathLength="1" style="--s: 16%; --e: 48%; --dl: 0.24s"></path><path d="M58 152 L152 98 M148 92 L198 140" pathLength="1" style="--s: 14%; --e: 38%; --dl: 0.32s"></path><path d="M60 200 L344 200 M344 218 L386 208" pathLength="1" style="--s: 18%; --e: 40%; --dl: 0.4s"></path><path d="M60 244 L344 244 M344 262 L386 252" pathLength="1" style="--s: 20%; --e: 42%; --dl: 0.48s"></path><path d="M60 288 L344 288 M344 306 L386 296" pathLength="1" style="--s: 22%; --e: 44%; --dl: 0.56s"></path><path d="M60 332 L344 332 M344 350 L386 340" pathLength="1" style="--s: 24%; --e: 46%; --dl: 0.64s"></path><path d="M60 376 L344 376 M344 394 L386 384" pathLength="1" style="--s: 26%; --e: 48%; --dl: 0.72s"></path><path d="M60 420 L344 420 M344 438 L386 428" pathLength="1" style="--s: 28%; --e: 50%; --dl: 0.8s"></path><path d="M60 464 L344 464 M344 482 L386 472" pathLength="1" style="--s: 30%; --e: 52%; --dl: 0.88s"></path><path d="M60 508 L344 508 M344 526 L386 516" pathLength="1" style="--s: 32%; --e: 54%; --dl: 0.96s"></path><path d="M60 552 L344 552 M344 570 L386 560" pathLength="1" style="--s: 34%; --e: 56%; --dl: 1.04s"></path><path d="M60 596 L344 596 M344 614 L386 604" pathLength="1" style="--s: 36%; --e: 58%; --dl: 1.12s"></path><path d="M90 170 L90 600" pathLength="1" style="--s: 24%; --e: 50%; --dl: 1.2s"></path><path d="M120 170 L120 600" pathLength="1" style="--s: 26%; --e: 52%; --dl: 1.28s"></path><path d="M180 130 L180 600" pathLength="1" style="--s: 28%; --e: 54%; --dl: 1.36s"></path><path d="M215 130 L215 600" pathLength="1" style="--s: 30%; --e: 56%; --dl: 1.44s"></path><path d="M250 130 L250 600" pathLength="1" style="--s: 32%; --e: 58%; --dl: 1.52s"></path><path d="M320 130 L320 600" pathLength="1" style="--s: 34%; --e: 60%; --dl: 1.6s"></path></svg>
+<div class="vis-grid" style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; box-sizing: border-box">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.visK}}</span><p style="margin: 0; font-family: {{hf}}; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.6; font-weight: 700">{{t.visP}}</p></div>
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.objK}}</span>
 <template data-sc-for list="{{t.objectives}}" as="o" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
@@ -481,6 +532,47 @@ class Component extends DCLogic {
       sync();
       if (mq && !el._rmBound) { el._rmBound = true; mq.addEventListener('change', sync); }
     };
+    this.pourRef = (cv) => {
+      if (!cv || cv._pour) return;
+      cv._pour = true;
+      const ctx = cv.getContext('2d');
+      const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const host = cv.parentElement;
+      let W = 0, H = 0, ex = 0, ey = 0, ly = 0, P = [], raf = 0, vis = false;
+      const size = () => {
+        const d = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+        const r = cv.getBoundingClientRect(), sx = r.width ? W / r.width : 1, sy = r.height ? H / r.height : 1;
+        const e = host.querySelector('[data-emit]'), l = host.querySelector('[data-land]');
+        if (e) { const q = e.getBoundingClientRect(); ex = (q.left - r.left) * sx; ey = (q.top - r.top) * sy; }
+        if (l) { const q = l.getBoundingClientRect(); ly = (q.top - r.top) * sy; }
+      };
+      const tones = ['#7d7a73', '#8f8b83', '#a39f96', '#6a6760', '#b6b2a8', '#5c5a54', '#4f4d48'];
+      const spawn = () => {
+        for (let k = 0; k < 30; k++) {
+          const fine = Math.random() < .4;
+          P.push({ x: ex + (Math.random() - .5) * (18 + Math.random() * 14), y: ey + Math.random() * 8, vx: (Math.random() - .5) * (fine ? 1.2 : .35), vy: .5 + Math.random() * 1.2, r: fine ? .6 + Math.random() * 1.2 : 1.6 + Math.random() * 3.2, c: tones[(Math.random() * tones.length) | 0], a: 1, sp: false });
+        }
+      };
+      const step = () => {
+        spawn();
+        for (const p of P) {
+          p.vy += .16; p.x += p.vx; p.y += p.vy;
+          if (!p.sp && p.y > ly + (Math.random() - .5) * 14) { p.sp = true; p.vy *= -.18; p.vx = (Math.random() - .5) * 5; }
+          if (p.sp) p.a -= .03;
+        }
+        P = P.filter((p) => p.a > 0 && p.y < H + 10);
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of P) { ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+        ctx.globalAlpha = 1;
+      };
+      const loop = () => { step(); draw(); raf = vis && !(mq && mq.matches) ? requestAnimationFrame(loop) : 0; };
+      const still = () => { P = []; for (let k = 0; k < 140; k++) step(); draw(); };
+      requestAnimationFrame(() => { size(); still(); });
+      if (window.ResizeObserver) new ResizeObserver(() => { size(); still(); }).observe(host);
+      if (window.IntersectionObserver) new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis) size(); if (vis && !raf && !(mq && mq.matches)) raf = requestAnimationFrame(loop); }).observe(cv);
+    };
   }
   renderVals() {
     const lang = this.state.lang || this.props.startLang || 'ar';
@@ -515,6 +607,9 @@ class Component extends DCLogic {
           { q: 'كيف تحافظون على جودة الخرسانة في الصيف؟', a: 'نستخدم شيلر تبريد من كارير بسعة ١٢٠ طناً، وعوازل حرارة ورش مياه على خانات البحص والرمل، ونفحص الحرارة والهبوط لكل خلاطة قبل خروجها.' },
           { q: 'ما الشهادات التي يحملها المصنع؟', a: 'شهادة الأيزو ٩٠٠١:٢٠١٥ وترخيص علامة الجودة من الهيئة السعودية للمواصفات والمقاييس والجودة، إضافة إلى الشهادات الحكومية واعتمادات المشاريع المعروضة في قسم الشهادات.' }
         ],
+        pourK: 'من الخلاطة إلى موقعك', pourH: 'خرسانة تصل كما صُمّمت', pourP: 'من لحظة التحميل في المصنع حتى آخر صبّة في موقعك، نتابع كل خلاطة لتصل الخرسانة بالمواصفات المعتمدة وفي الموعد المتفق عليه.',
+        pourPts: ['التحكم في حرارة الخرسانة صيفاً بالتبريد', 'فحص الهبوط والحرارة لكل خلاطة قبل خروجها', 'أسطول حديث يغطي الدمام والخبر والظهران'],
+        pourLoc: 'الدمام، المنطقة الشرقية', pourCap: 'في الطريق إلى أساس متين لمشروعك.', pourTags: '#هيف_للخرسانة  #الدمام  #خرسانة_جاهزة', truckAlt: 'خلاطة خرسانة من أسطول هيف',
         certK: 'الشهادات والاعتمادات', certH: 'موثوقية موثّقة بشهادات رسمية واعتمادات مشاريع', certP: 'شهادات الجودة والتراخيص الحكومية واعتمادات الاستشاريين وخطابات الشكر من عملائنا. اضغط على أي شهادة لعرضها بحجم أكبر.', close: 'إغلاق',
         certTabs: { all: 'الكل', q: 'الجودة والاعتماد', g: 'الشهادات الحكومية', p: 'اعتمادات المشاريع' },
         certs2: {
@@ -620,6 +715,9 @@ class Component extends DCLogic {
           { q: 'How do you keep concrete quality in summer?', a: 'A 120-ton Carrier chiller, heat insulation and water spraying on aggregate pits, and temperature and slump checks on every truck before it leaves.' },
           { q: 'Which certificates does the plant hold?', a: 'ISO 9001:2015 and the SASO Quality Mark licence, plus the government certificates and project approvals shown in the certificates section.' }
         ],
+        pourK: 'From the mixer to your site', pourH: 'Concrete that arrives as designed', pourP: 'From loading at the plant to the last pour on your site, we track every truck so concrete arrives on spec and on schedule.',
+        pourPts: ['Summer temperature control with chilling', 'Slump and temperature checks on every truck', 'A modern fleet covering Dammam, Khobar and Dhahran'],
+        pourLoc: 'Dammam, Eastern Province', pourCap: 'On the way to a solid foundation for your project.', pourTags: '#HaifConcrete  #Dammam  #ReadyMix', truckAlt: 'A Haif fleet concrete mixer truck',
         certK: 'Certificates & approvals', certH: 'Reliability backed by official certificates and project approvals', certP: 'Quality certificates, government licences, consultant approvals and letters of appreciation from our clients. Select any certificate to view it larger.', close: 'Close',
         certTabs: { all: 'All', q: 'Quality & accreditation', g: 'Government certificates', p: 'Project approvals' },
         certs2: {
@@ -705,7 +803,7 @@ class Component extends DCLogic {
     const allCerts = ['q', 'g', 'p'].flatMap((g) => CG[g].map((k) => ({ k, g })));
     const ctab = this.state.ctab || 'all';
     const shown = ctab === 'all' ? allCerts : allCerts.filter((c) => c.g === ctab);
-    const certItems = shown.map(({ k, g }) => ({ img: 'assets/' + CB[k] + '.jpg', h: t.certs2[k][0], by: t.certs2[k][1], tag: t.certTabs[g], aria: t.certs2[k][0] + ' — ' + t.certs2[k][1], open: () => this.setState({ lb: k }) }));
+    const certItems = shown.map(({ k, g }, i) => ({ rot: (i * 360 / shown.length).toFixed(2) + 'deg', img: 'assets/' + CB[k] + '.jpg', h: t.certs2[k][0], by: t.certs2[k][1], tag: t.certTabs[g], aria: t.certs2[k][0] + ' — ' + t.certs2[k][1], open: () => this.setState({ lb: k }) }));
     const certTabs = ['all', 'q', 'g', 'p'].map((id) => {
       const on = id === ctab;
       const n = id === 'all' ? allCerts.length : CG[id].length;
@@ -733,9 +831,9 @@ class Component extends DCLogic {
         ? { ...p, img: 'assets/5d150c329fe976302e52bf956e9f0b52.webp', fit: 'contain', pos: 'center bottom', pad: '18px 0 10px', bg: 'radial-gradient(ellipse at 50% 70%, #1F4FE0 0%, #0B2150 60%, #07152F 100%)' }
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
-      vidRef: this.vidRef,
+      vidRef: this.vidRef, pourRef: this.pourRef,
       cntCls: ar ? 'cnt-ar' : 'cnt-en', heroGrad: ar ? 'to left' : 'to right', porig: ar ? '100% 50%' : '0 50%', dx: ar ? '-6px' : '6px', arrowCh: ar ? '←' : '→',
-      certItems, certTabs, lb, sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
+      certItems, certTabs, lb, ringN: certItems.length, ringR: Math.max(300, Math.round(108 / Math.tan(Math.PI / Math.max(certItems.length, 3)))) + 'px', sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
       closeLb: () => this.setState({ lb: null }),
       toggle: () => this.setState({ lang: ar ? 'en' : 'ar' })
     };
