@@ -49,6 +49,29 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#9DB8FF}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #6F95FF;outline-offset:2px}
 .org3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.org5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 @media (max-width: 900px){.org3,.org5{grid-template-columns:repeat(1,minmax(0,1fr))}.hb,.wide-only{display:none}}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+@keyframes spinA{to{--a:360deg}}@keyframes count{from{--n:0}}@keyframes grow{from{transform:scaleX(0)}}
+@keyframes navbg{from{background-color:rgba(7,21,47,0);box-shadow:none;padding-block:22px}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(320%) skewX(-18deg)}}
+@keyframes floatin{from{opacity:0;transform:translateY(30px)}}
+.glow{position:relative;isolation:isolate}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0deg,transparent 230deg,#9DB8FF 290deg,#1F4FE0 330deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
+.glow::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;z-index:2}
+.glow:hover::before,.glow:focus-visible::before{opacity:1;animation:spinA 2.6s linear infinite}
+.glow:hover::after{animation:shine 1.1s cubic-bezier(.16,.8,.2,1)}
+.arrow{transition:transform .4s cubic-bezier(.16,.8,.2,1)}.glow:hover .arrow{transform:translateX(var(--dx))}
+.cnt{--n:var(--to);counter-reset:n var(--n)}.cnt-ar::after{content:counter(n,arabic-indic)}.cnt-en::after{content:counter(n)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:40;background-color:rgba(7,21,47,.9);box-shadow:0 10px 30px -20px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-block:12px}
+.progress{display:none}
+@supports (animation-timeline: scroll()){.navbar{animation:navbg linear both;animation-timeline:scroll(root);animation-range:0 220px}.progress{display:block;position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1F4FE0,#9DB8FF);z-index:41;animation:grow linear both;animation-timeline:scroll(root)}}
+@supports (animation-timeline: view()){.cnt{animation:count linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
+.faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}
+.faq .chev{transition:transform .4s cubic-bezier(.16,.8,.2,1)}.faq[open] .chev{transform:rotate(45deg)}.faq[open] .ans{animation:rise .6s cubic-bezier(.16,.8,.2,1)}
+.faq{transition:border-color .4s,background-color .4s}.faq[open]{border-color:#1F4FE0!important;background:#FFFFFF!important}
+.fab{animation:floatin .8s cubic-bezier(.16,.8,.2,1) 1.2s both;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.fab:hover{transform:translateY(-4px) scale(1.05);color:#FFFFFF}
+.step-line{transform-origin:var(--org)}
+@media (max-width: 900px){.nav-links{display:none!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -61,18 +84,21 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div dir="{{dir}}" lang="{{lang}}" style="font-family: {{bf}}; color: #07152F; background: #FFFFFF; overflow-x: clip">
 
 <header style="position: relative; background-color: #07152F; color: #FFFFFF; overflow: hidden">
-<img src="assets/02316ac4c8fa6761256206d0e6d0ca4b.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; animation: zoom 14s cubic-bezier(.16,.8,.2,1) both">
+<video src="assets/3f1423f3141d4b46c5a8af87d8bdef2e.mp4" poster="assets/5695614bc196672488400cadd95c7f8f.jpg" ref="{{vidRef}}" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,47,.55) 0%, rgba(7,21,47,.78) 55%, #07152F 100%), linear-gradient({{heroGrad}}, rgba(7,21,47,.9) 0%, rgba(7,21,47,.2) 70%)"></div>
+<div class="progress" aria-hidden="true" style="transform-origin: {{porig}}"></div>
 <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 80px 80px"></div>
 <svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset-inline-end: -220px; bottom: -260px; width: 720px; height: 720px; opacity: .35; animation: spin 120s linear infinite"><circle cx="300" cy="300" r="290" fill="none" stroke="#1F4FE0" stroke-width="1" stroke-dasharray="2 10"></circle><circle cx="300" cy="300" r="220" fill="none" stroke="#1F4FE0" stroke-width="1"></circle></svg>
-<nav class="rise" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<a href="#top" aria-label="HAIF — مصنع هيف للخرسانة والبلك" style="display: flex; align-items: center; line-height: 0"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF — مصنع هيف للخرسانة والبلك — Haif Concrete &amp; Block Factory" style="height: 64px; width: auto; display: block"></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<template data-sc-for list="{{t.nav}}" as="n" hint-placeholder-count="6"><a href="{{n.href}}">{{n.l}}</a></template>
+<nav class="navbar" aria-label="{{t.navLabel}}"><div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" aria-label="HAIF — مصنع هيف للخرسانة والبلك" style="display: flex; align-items: center; line-height: 0"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF — مصنع هيف للخرسانة والبلك — Haif Concrete &amp; Block Factory" style="height: 56px; width: auto; display: block"></a>
+<div style="display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
+<div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><template data-sc-for list="{{t.nav}}" as="n" hint-placeholder-count="7"><a href="{{n.href}}">{{n.l}}</a></template></div>
 <button type="button" onClick="{{toggle}}" aria-label="{{t.switchLabel}}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span style="font-family: {{sf}}">{{t.switch}}</span></button>
 <a class="btn" href="#contact" style="background: #1F4FE0; padding: 12px 24px; border-radius: 999px; font-weight: 600">{{t.quote}}</a>
 </div>
+</div>
 </nav>
-<div id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 32px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 150px 32px 96px; min-height: 760px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <span class="rise d1" style="align-self: flex-start; border: 1px solid rgba(157,184,255,.4); color: #9DB8FF; padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">{{t.kicker}}</span>
 <h1 class="rise d2" style="margin: 0; font-family: {{hf}}; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: {{hlh}}; letter-spacing: {{track}}">{{t.h1a}}<br><span style="color: #6F95FF">{{t.h1b}}</span></h1>
@@ -80,6 +106,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="rise d4" style="display: flex; flex-wrap: wrap; gap: 16px">
 <a class="btn" href="#contact" style="background: #1F4FE0; padding: 16px 32px; border-radius: 999px; font-weight: 600; font-size: 16px">{{t.cta1}}</a>
 <a class="btn" href="#products" style="border: 1px solid rgba(255,255,255,.35); padding: 16px 32px; border-radius: 999px; font-weight: 500; font-size: 16px">{{t.cta2}}</a>
+<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8z"></path><path d="M9 8.6c.3 2.9 3.4 6 6.3 6.4l1.2-1.4-1.9-1-1 .9c-1.2-.5-2.4-1.7-2.9-2.9l.9-1-1-1.9z"></path></svg>{{t.wa}}</a>
 </div>
 </div>
 <div class="rise d3" style="flex: 1 1 520px; min-width: 0; position: relative">
@@ -97,7 +124,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 32px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(255,255,255,.14); background-clip: content-box">
 <template data-sc-for list="{{t.stats}}" as="s" hint-placeholder-count="4">
-<div class="rise d3" style="background: #07152F; padding: 28px 24px"><div style="font-family: {{hf}}; font-size: 40px; font-weight: 700; line-height: 1.5">{{s.v}}</div><div style="color: #B7C3DD; font-size: 15px; line-height: 1.6">{{s.l}}</div></div>
+<div class="rise d3" style="background: #07152F; padding: 28px 24px"><div style="font-family: {{hf}}; font-size: 44px; font-weight: 700; line-height: 1.5; display: flex; align-items: baseline; gap: 4px"><span class="cnt {{cntCls}}" style="--to: {{s.to}}"></span><span style="color: #6F95FF; font-size: 28px">{{s.suf}}</span></div><div style="color: #B7C3DD; font-size: 15px; line-height: 1.6">{{s.l}}</div></div>
 </template>
 </div>
 </header>
@@ -129,11 +156,31 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <template data-sc-for list="{{products}}" as="p" hint-placeholder-count="3">
-<div class="card reveal" style="background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<a href="#contact" class="card glow reveal" style="background: #FFFFFF; color: #07152F; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div class="ph" style="aspect-ratio: 4 / 3; background: {{p.bg}}"><img src="{{p.img}}" alt="{{p.title}}" style="width: 100%; height: 100%; object-fit: {{p.fit}}; object-position: {{p.pos}}; box-sizing: border-box; padding: {{p.pad}}; display: block"></div>
-<div style="padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-size: 14px; font-weight: 600">{{p.tag}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 24px; font-weight: 700">{{p.title}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #4A5670">{{p.body}}</p></div>
+<div style="padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-size: 14px; font-weight: 600">{{p.tag}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 24px; font-weight: 700">{{p.title}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #4A5670">{{p.body}}</p><span style="margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.orderNow}} <span class="arrow" aria-hidden="true" style="--dx: {{dx}}; display: inline-block">{{arrowCh}}</span></span></div>
+</a>
+</template>
+</div>
+</div>
+</section>
+
+<section id="process" style="position: relative; background: #07152F; color: #FFFFFF; padding: 130px 32px; overflow: clip">
+<img class="par" src="assets/0289c86e575a9aeee83a57dda294bb0f.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #07152F 0%, rgba(7,21,47,.6) 35%, rgba(7,21,47,.7) 70%, #07152F 100%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(32px, 4vw, 56px); line-height: 1.3; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.prP}}</p></div>
+<div style="position: relative">
+<span class="hb wide-only" style="position: absolute; top: 31px; left: 9%; right: 9%; background: rgba(255,255,255,.18)"><span class="ln-fill" style="background: #6F95FF"></span><span class="ln-flow"></span></span>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px">
+<template data-sc-for list="{{t.steps}}" as="st" hint-placeholder-count="5">
+<div class="glow pop" style="border-radius: 22px; padding: 0 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #1F4FE0; box-shadow: 0 0 0 8px rgba(31,79,224,.22), 0 20px 40px -10px rgba(31,79,224,.8); display: flex; align-items: center; justify-content: center; font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 20px">{{st.n}}</span>
+<span style="font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{st.h}}</span>
+<span style="font-size: 15px; line-height: 1.8; color: #C9D3E8">{{st.p}}</span>
 </div>
 </template>
+</div>
 </div>
 </div>
 </section>
@@ -178,7 +225,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{l2}}" as="u" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column">
 <span class="vl wide-only"><span class="ln-fill"></span><span class="ln-flow"></span></span>
-<div class="node pop" style="flex: 1; background: {{u.bg}}; color: {{u.fg}}; border: 1px solid {{u.bd}}; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; margin-top: 12px">
+<div class="node glow pop" style="flex: 1; background: {{u.bg}}; color: {{u.fg}}; border: 1px solid {{u.bd}}; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; margin-top: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{u.h}}</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <template data-sc-for list="{{u.roles}}" as="r" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: {{u.chip}}; color: {{u.chipFg}}">{{r}}</span></template>
@@ -193,7 +240,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{t.org.depts}}" as="d" hint-placeholder-count="5">
 <div style="display: flex; flex-direction: column">
 <span class="vl wide-only"><span class="ln-fill"></span><span class="ln-flow"></span></span>
-<div class="node pop" style="flex: 1; background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+<div class="node glow pop" style="flex: 1; background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
 <span style="width: 34px; height: 34px; border-radius: 10px; background: #EEF2FB; color: #1F4FE0; display: flex; align-items: center; justify-content: center; font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 13px">{{d.n}}</span>
 <span style="font-family: {{hf}}; font-size: 17px; font-weight: 700; line-height: 1.5">{{d.h}}</span>
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -233,7 +280,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<template data-sc-for list="{{t.certs}}" as="c" hint-placeholder-count="4"><div class="card reveal" style="background: #07152F; color: #FFFFFF; border: 1px solid #07152F; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: {{hf}}; font-size: 21px; font-weight: 700; line-height: 1.5">{{c.h}}</div><div style="color: #C9D3E8; font-size: 15px; line-height: 1.75">{{c.p}}</div></div></template>
+<template data-sc-for list="{{t.certs}}" as="c" hint-placeholder-count="4"><div class="card glow reveal" style="background: #07152F; color: #FFFFFF; border: 1px solid #07152F; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: {{hf}}; font-size: 21px; font-weight: 700; line-height: 1.5">{{c.h}}</div><div style="color: #C9D3E8; font-size: 15px; line-height: 1.75">{{c.p}}</div></div></template>
 </div>
 </div>
 </section>
@@ -249,7 +296,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
 <template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
-<button type="button" class="card pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
+<button type="button" class="card glow pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
 <span class="ph" style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(0,0,0,.8)"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
 <span style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px 4px"><span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #9DB8FF; background: rgba(31,79,224,.25); border-radius: 999px; padding: 3px 10px">{{c.tag}}</span><span style="font-family: {{hf}}; font-size: 17px; font-weight: 700; line-height: 1.5">{{c.h}}</span><span style="font-size: 14px; color: #C9D3E8; line-height: 1.6">{{c.by}}</span></span>
 </button>
@@ -270,16 +317,35 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <section id="values" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.valK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.valH}}</h2></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
-<template data-sc-for list="{{t.values}}" as="v" hint-placeholder-count="5"><div class="card reveal" style="border: 1px solid #E1E6F2; border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Sukar', sans-serif; color: #1F4FE0; font-weight: 700; font-size: 15px">{{v.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{v.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A5670">{{v.p}}</p></div></template>
+<template data-sc-for list="{{t.values}}" as="v" hint-placeholder-count="5"><div class="card glow reveal" style="border: 1px solid #E1E6F2; border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Sukar', sans-serif; color: #1F4FE0; font-weight: 700; font-size: 15px">{{v.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{v.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A5670">{{v.p}}</p></div></template>
 </div>
 </section>
 
 <section style="position: relative; background: #1F4FE0; color: #FFFFFF; padding: 110px 32px; overflow: hidden">
-<img class="par" src="assets/7257f6445e79f743ce1fe7cd8d7804c0.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; mix-blend-mode: luminosity">
+<img class="par" src="assets/18bdc88ad7ad8d598637c9e6b03e9e34.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: .22; mix-blend-mode: luminosity">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.visK}}</span><p style="margin: 0; font-family: {{hf}}; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.6; font-weight: 700">{{t.visP}}</p></div>
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.objK}}</span>
 <template data-sc-for list="{{t.objectives}}" as="o" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: #F4F6FB; padding: 120px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
+<div class="reveal" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.faqK}}</span>
+<h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.4; font-weight: 700">{{t.faqH}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A5670">{{t.faqP}}</p>
+<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #07152F; color: #FFFFFF; padding: 14px 26px; border-radius: 999px; font-weight: 600">{{t.wa}}</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<template data-sc-for list="{{t.faq}}" as="f" hint-placeholder-count="5">
+<details class="faq reveal" style="background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 0 24px">
+<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; font-family: {{hf}}; font-size: 18px; font-weight: 700; color: #07152F">{{f.q}}<span class="chev" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 999px; background: #EEF2FB; color: #1F4FE0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+<p class="ans" style="margin: 0 0 20px; font-size: 16px; line-height: 1.9; color: #4A5670">{{f.a}}</p>
+</details>
+</template>
 </div>
 </div>
 </section>
@@ -300,10 +366,16 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{t.fields}}" as="fl" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{fl.l}}<input type="{{fl.type}}" style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"></label></template>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{t.typeL}}<select style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"><template data-sc-for list="{{t.types}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></template></select></label>
 <button class="btn" type="button" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">{{t.send}}</button>
+<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="grid-column: 1 / -1; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #FFFFFF; font-weight: 600; font-size: 16px">{{t.waSend}}</a>
 </form>
 </div>
 <div style="max-width: 1240px; margin: 96px auto 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #A9B6D2"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF" style="height: 56px; width: auto; display: block"><span>{{t.copy}}</span><span>{{t.country}}</span></div>
 </section>
+
+<div style="position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 45; display: flex; flex-direction: column; gap: 12px">
+<a class="fab" href="https://wa.me/966549532732" target="_blank" rel="noopener" aria-label="{{t.wa}}" style="width: 58px; height: 58px; border-radius: 999px; background: #1FA855; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px -12px rgba(0,0,0,.55)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8z"></path><path d="M9 8.6c.3 2.9 3.4 6 6.3 6.4l1.2-1.4-1.9-1-1 .9c-1.2-.5-2.4-1.7-2.9-2.9l.9-1-1-1.9z"></path></svg></a>
+<a class="fab" href="tel:+966549532732" aria-label="{{t.call}}" style="width: 58px; height: 58px; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px -12px rgba(0,0,0,.55)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+</div>
 
 </div>
 </template>
@@ -414,7 +486,7 @@ class Component extends DCLogic {
     const lang = this.state.lang || this.props.startLang || 'ar';
     const ar = lang === 'ar';
     const B = 'assets/';
-    const img = { plant: B+'f8d47b5e62180b0549601cc8098e9131.jpg', batching: B+'02316ac4c8fa6761256206d0e6d0ca4b.jpg', blockm: B+'b07e6fdafdc395ca52d9b22cc556c7b6.jpg', pumps: B+'7e140d1ce8e90b641d2d0e3c8fac1145.jpg', bplant: B+'7f5aee5821f923860b3b81b7af1d3731.jpg', pour: B+'7594ee9d79f46c43c4b522223c0a2b27.jpg', worker: B+'7257f6445e79f743ce1fe7cd8d7804c0.jpg', shed: B+'3cbb55b6472f3ed5c46350518ad3ac5d.jpg', lab1: B+'52a936aa706236c52b4c6cede81a87ce.jpg', curing: B+'7c51a2b1f4913a01342d43bb6fbe30ed.jpg', test: B+'894b811382481829f0489c584928d019.jpg' };
+    const img = { plant: B + 'f8d47b5e62180b0549601cc8098e9131.jpg', batching: B + '02316ac4c8fa6761256206d0e6d0ca4b.jpg', blockm: B + 'b07e6fdafdc395ca52d9b22cc556c7b6.jpg', pumps: B + '7e140d1ce8e90b641d2d0e3c8fac1145.jpg', bplant: B + '7f5aee5821f923860b3b81b7af1d3731.jpg', pour: B + '7594ee9d79f46c43c4b522223c0a2b27.jpg', worker: B + '7257f6445e79f743ce1fe7cd8d7804c0.jpg', shed: B + '3cbb55b6472f3ed5c46350518ad3ac5d.jpg', lab1: B + '52a936aa706236c52b4c6cede81a87ce.jpg', curing: B + '7c51a2b1f4913a01342d43bb6fbe30ed.jpg', test: B + '894b811382481829f0489c584928d019.jpg' };
     const T = {
       ar: {
         brand: 'مصنع هيف للخرسانة والبلك', parent: 'إحدى شركات هيف القابضة',
@@ -426,6 +498,23 @@ class Component extends DCLogic {
         cta1: 'اطلب توريد الآن', cta2: 'استكشف منتجاتنا', engAlt: 'أحد منسوبي مصنع هيف بزي السلامة', isoShort: 'نظام إدارة جودة معتمد',
         mixerTag: 'أسطولنا في الطريق إلى موقعك', mixerAlt: 'خلاطة خرسانة من أسطول مصنع هيف',
         mixerFacts: [{ v: '٣٠', l: 'خلاطة' }, { v: '٩–١٣', l: 'م³ لكل خلاطة' }, { v: '١٠', l: 'مضخات' }],
+        navLabel: 'القائمة الرئيسية', wa: 'تواصل عبر واتساب', waSend: 'أرسل طلبك عبر واتساب', call: 'اتصل بنا', orderNow: 'اطلب الآن',
+        prK: 'آلية التوريد', prH: 'من أول خلطة إلى آخر صبّة', prP: 'خطوات واضحة يتابعها فريقنا في كل طلب، حتى تصل الخرسانة إلى موقعك بالمواصفات المعتمدة وفي موعدها.',
+        steps: [
+          { n: '01', h: 'استلام الطلب', p: 'نحدد معك الكمية والصنف وموعد الصب وموقع المشروع.' },
+          { n: '02', h: 'تصميم الخلطة', p: 'تصميم الخلطة واعتمادها في مختبرنا وفق مواصفات المشروع.' },
+          { n: '03', h: 'الخلط المركزي', p: 'خلط في محطات سيكوما مع تبريد المواد للتحكم في حرارة الخرسانة.' },
+          { n: '04', h: 'النقل والضخ', p: 'خلاطات حديثة ومضخات ألمانية تصل إلى الأدوار العالية.' },
+          { n: '05', h: 'الفحص والمتابعة', p: 'فحص الهبوط والحرارة وأخذ العينات ومتابعة نتائج الكسر.' }
+        ],
+        faqK: 'الأسئلة الشائعة', faqH: 'إجابات سريعة قبل أن تطلب', faqP: 'إذا لم تجد إجابتك هنا، تواصل مع فريق المبيعات مباشرة.',
+        faq: [
+          { q: 'كيف أطلب عرض سعر؟', a: 'عبّئ نموذج طلب عرض السعر في أسفل الصفحة، أو تواصل معنا بالهاتف أو واتساب، وسيرد عليك فريق المبيعات بعرض سعر وجدول توريد.' },
+          { q: 'ما الذي يحدد سعر المتر المكعب؟', a: 'صنف الخرسانة ومواصفاتها، والكمية المطلوبة، وموقع المشروع، والحاجة إلى خدمة الضخ.' },
+          { q: 'هل توفرون خدمة الضخ؟', a: 'نعم، لدينا ١٠ مضخات ألمانية من شوينج وبوتزمايستر بأطوال مختلفة تناسب الأدوار العالية والمواقع المعقدة.' },
+          { q: 'كيف تحافظون على جودة الخرسانة في الصيف؟', a: 'نستخدم شيلر تبريد من كارير بسعة ١٢٠ طناً، وعوازل حرارة ورش مياه على خانات البحص والرمل، ونفحص الحرارة والهبوط لكل خلاطة قبل خروجها.' },
+          { q: 'ما الشهادات التي يحملها المصنع؟', a: 'شهادة الأيزو ٩٠٠١:٢٠١٥ وترخيص علامة الجودة من الهيئة السعودية للمواصفات والمقاييس والجودة، إضافة إلى الشهادات الحكومية واعتمادات المشاريع المعروضة في قسم الشهادات.' }
+        ],
         certK: 'الشهادات والاعتمادات', certH: 'موثوقية موثّقة بشهادات رسمية واعتمادات مشاريع', certP: 'شهادات الجودة والتراخيص الحكومية واعتمادات الاستشاريين وخطابات الشكر من عملائنا. اضغط على أي شهادة لعرضها بحجم أكبر.', close: 'إغلاق',
         certTabs: { all: 'الكل', q: 'الجودة والاعتماد', g: 'الشهادات الحكومية', p: 'اعتمادات المشاريع' },
         certs2: {
@@ -448,7 +537,7 @@ class Component extends DCLogic {
           ]
         },
         ring: 'الجودة · الالتزام · المتانة · السلامة · الكفاءة · التميز · الجودة · الالتزام · المتانة · السلامة ·',
-        stats: [{ v: '٣٠', l: 'خلاطة مرسيدس أكتروس بسعة ٩–١٣ م³' }, { v: '١٠', l: 'مضخات شوينج وبوتزمايستر الألمانية' }, { v: '١٢٠', l: 'طن سعة شيلر التبريد من كارير' }, { v: '٤+٢', l: 'سايلوهات أسمنت ومايكروسيليكا' }],
+        stats: [{ to: 30, suf: '', l: 'خلاطة مرسيدس أكتروس بسعة ٩–١٣ م³' }, { to: 10, suf: '', l: 'مضخات شوينج وبوتزمايستر الألمانية' }, { to: 120, suf: 'طن', l: 'سعة شيلر التبريد من كارير' }, { to: 6, suf: '', l: 'سايلوهات أسمنت ومايكروسيليكا' }, { to: 17, suf: '+', l: 'شهادة واعتماد رسمي' }],
         marquee: 'خرسانة جاهزة ✦ بلك بمواصفات قياسية ✦ خدمة ضخ ✦ مختبر متكامل ✦ تبريد صيفي للخرسانة ✦ ورشة صيانة داخلية ✦',
         aboutK: 'المقدمة', aboutH: 'شركة هيف بن حسين بن سليم للخرسانة الجاهزة',
         aboutP: 'نحرص على تقديم خدمات عالية الجودة تلبي احتياجات عملاء المصنع وفق القوانين والأنظمة والمواصفات، ونلتزم بتطبيق نظام إدارة الجودة وتطويره المستمر بما يتوافق مع مواصفات الأيزو العالمية، مع دعم وتدريب جميع العاملين لتحقيق مستوى الكفاءة المطلوب.',
@@ -514,6 +603,23 @@ class Component extends DCLogic {
         cta1: 'Order a delivery', cta2: 'Explore our products', engAlt: 'A Haif team member in safety gear', isoShort: 'Certified quality management',
         mixerTag: 'Our fleet, on its way to your site', mixerAlt: 'A concrete mixer truck from the Haif fleet',
         mixerFacts: [{ v: '30', l: 'mixers' }, { v: '9–13', l: 'm³ per truck' }, { v: '10', l: 'pumps' }],
+        navLabel: 'Main menu', wa: 'Chat on WhatsApp', waSend: 'Send your request on WhatsApp', call: 'Call us', orderNow: 'Order now',
+        prK: 'How we supply', prH: 'From the first batch to the final pour', prP: 'Clear steps our team follows on every order, so concrete reaches your site on spec and on time.',
+        steps: [
+          { n: '01', h: 'Order intake', p: 'We agree the volume, class, pour time and site location with you.' },
+          { n: '02', h: 'Mix design', p: 'The mix is designed and approved in our lab to your project specs.' },
+          { n: '03', h: 'Central batching', p: 'Batched in Sicoma plants with cooled materials to control concrete temperature.' },
+          { n: '04', h: 'Delivery & pumping', p: 'Modern mixer trucks and German pumps that reach high floors.' },
+          { n: '05', h: 'Testing & follow-up', p: 'Slump and temperature checks, sampling and crushing-test follow-up.' }
+        ],
+        faqK: 'FAQ', faqH: 'Quick answers before you order', faqP: 'If your question is not here, contact our sales team directly.',
+        faq: [
+          { q: 'How do I request a quote?', a: 'Fill in the quote form at the bottom of the page, or call or WhatsApp us, and our sales team will reply with a quote and delivery schedule.' },
+          { q: 'What determines the price per cubic metre?', a: 'The concrete class and specs, the volume, the project location, and whether pumping is needed.' },
+          { q: 'Do you provide pumping?', a: 'Yes. We run 10 German Schwing and Putzmeister pumps in various lengths for high floors and complex sites.' },
+          { q: 'How do you keep concrete quality in summer?', a: 'A 120-ton Carrier chiller, heat insulation and water spraying on aggregate pits, and temperature and slump checks on every truck before it leaves.' },
+          { q: 'Which certificates does the plant hold?', a: 'ISO 9001:2015 and the SASO Quality Mark licence, plus the government certificates and project approvals shown in the certificates section.' }
+        ],
         certK: 'Certificates & approvals', certH: 'Reliability backed by official certificates and project approvals', certP: 'Quality certificates, government licences, consultant approvals and letters of appreciation from our clients. Select any certificate to view it larger.', close: 'Close',
         certTabs: { all: 'All', q: 'Quality & accreditation', g: 'Government certificates', p: 'Project approvals' },
         certs2: {
@@ -536,7 +642,7 @@ class Component extends DCLogic {
           ]
         },
         ring: 'QUALITY · COMMITMENT · DURABILITY · SAFETY · EFFICIENCY · EXCELLENCE · QUALITY · COMMITMENT · ',
-        stats: [{ v: '30', l: 'Mercedes Actros mixers, 9–13 m³' }, { v: '10', l: 'Schwing & Putzmeister German pumps' }, { v: '120', l: 'Ton Carrier cooling chiller' }, { v: '4+2', l: 'Cement and microsilica silos' }],
+        stats: [{ to: 30, suf: '', l: 'Mercedes Actros mixers, 9–13 m³' }, { to: 10, suf: '', l: 'Schwing & Putzmeister German pumps' }, { to: 120, suf: 't', l: 'Carrier cooling chiller capacity' }, { to: 6, suf: '', l: 'Cement and microsilica silos' }, { to: 17, suf: '+', l: 'Official certificates & approvals' }],
         marquee: 'Ready-mix concrete ✦ Standard blocks ✦ Pumping service ✦ In-house laboratory ✦ Summer concrete cooling ✦ On-site workshop ✦',
         aboutK: 'Introduction', aboutH: 'Haif Bin Hussain Bin Saleem Ready Mix Concrete Co.',
         aboutP: 'We provide high-quality services that meet our customers’ needs in line with applicable laws, regulations and specifications. We apply and continuously develop our quality management system to international ISO standards, and we train and support every employee to reach the required level of efficiency.',
@@ -628,6 +734,7 @@ class Component extends DCLogic {
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
       vidRef: this.vidRef,
+      cntCls: ar ? 'cnt-ar' : 'cnt-en', heroGrad: ar ? 'to left' : 'to right', porig: ar ? '100% 50%' : '0 50%', dx: ar ? '-6px' : '6px', arrowCh: ar ? '←' : '→',
       certItems, certTabs, lb, sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
       closeLb: () => this.setState({ lb: null }),
       toggle: () => this.setState({ lang: ar ? 'en' : 'ar' })
