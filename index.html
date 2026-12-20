@@ -141,7 +141,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </header>
 
-
 <div style="background: #1F4FE0; color: #FFFFFF; overflow: hidden; padding: 22px 0" aria-hidden="true">
 <div style="display: flex; width: max-content; animation: {{marquee}} 38s linear infinite; font-family: {{hf}}; font-weight: 700; font-size: 22px; white-space: nowrap"><span style="padding-inline-end: 56px">{{t.marquee}}</span><span style="padding-inline-end: 56px">{{t.marquee}}</span></div>
 </div>
@@ -157,34 +156,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="reveal" style="flex: 1 1 440px; min-width: 0; position: relative; padding-bottom: 60px">
 <div class="ph unveil" style="width: 88%; aspect-ratio: 4 / 3; border-radius: 26px"><img class="par" src="assets/f8d47b5e62180b0549601cc8098e9131.jpg" alt="{{t.plantAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div class="ph" style="position: absolute; bottom: 0; inset-inline-end: 0; width: 44%; aspect-ratio: 1 / 1.05; border-radius: 22px; border: 8px solid #FFFFFF; box-shadow: 0 30px 60px -30px rgba(7,21,47,.5)"><img src="assets/7594ee9d79f46c43c4b522223c0a2b27.jpg" alt="{{t.pourAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-</div>
-</section>
-
-<section id="pour" style="background: #FFFFFF; padding: 40px 32px 130px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
-<div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.pourK}}</span>
-<h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.pourH}}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.95; color: #4A5670">{{t.pourP}}</p>
-<template data-sc-for list="{{t.pourPts}}" as="o" hint-placeholder-count="3"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8; color: #07152F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4FE0" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
-</div>
-<div style="flex: 1 1 480px; min-width: 0; max-width: 560px; margin-inline: auto; position: relative">
-<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 60% 40%, #16357A, #07152F 75%)">
-<img src="assets/1f343418a12d379c0d98dd882805b39f.jpg" alt="{{t.truckAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: screen; display: block">
-<img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="" style="position: absolute; top: 20px; inset-inline-start: 22px; height: 44px; width: auto; display: block">
-<i data-emit="1" style="position: absolute; left: 80%; top: 73%; width: 1px; height: 1px"></i>
-</div>
-<div style="padding: 26px 34% 30px 4px; display: flex; flex-direction: column; gap: 12px; direction: {{dir}}">
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #07152F; display: grid; place-items: center; flex: none"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="" style="width: 38px; height: auto; display: block"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 16px">{{t.brand}}</span><span style="font-size: 13px; color: #4A5670">{{t.pourLoc}}</span></span></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #07152F">{{t.pourCap}}</p>
-<span style="font-size: 14px; color: #1F4FE0; font-weight: 600">{{t.pourTags}}</span>
-</div>
-<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #DDE4F3">
-<img src="assets/7594ee9d79f46c43c4b522223c0a2b27.jpg" alt="{{t.pourAlt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block">
-<i data-land="1" style="position: absolute; left: 80%; top: 72%; width: 1px; height: 1px"></i>
-</div>
-<canvas ref="{{pourRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
-</div>
 </div>
 </section>
 
@@ -294,7 +265,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-
 <section aria-label="{{t.galK}}" style="padding: 96px 0; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; gap: 40px">
 <div class="reveal" style="max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.galK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 40px); line-height: 1.35; font-weight: 700">{{t.galH}}</h2></div>
 <div style="display: flex; width: max-content; gap: 20px; animation: {{marquee}} 60s linear infinite">
@@ -378,25 +348,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.visK}}</span><p style="margin: 0; font-family: {{hf}}; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.6; font-weight: 700">{{t.visP}}</p></div>
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.objK}}</span>
 <template data-sc-for list="{{t.objectives}}" as="o" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
-</div>
-</div>
-</section>
-
-<section id="faq" style="background: #F4F6FB; padding: 120px 32px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
-<div class="reveal" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.faqK}}</span>
-<h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.4; font-weight: 700">{{t.faqH}}</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #4A5670">{{t.faqP}}</p>
-<a class="btn" href="https://wa.me/966549532732" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #07152F; color: #FFFFFF; padding: 14px 26px; border-radius: 999px; font-weight: 600">{{t.wa}}</a>
-</div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<template data-sc-for list="{{t.faq}}" as="f" hint-placeholder-count="5">
-<details class="faq reveal" style="background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 0 24px">
-<summary style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; font-family: {{hf}}; font-size: 18px; font-weight: 700; color: #07152F">{{f.q}}<span class="chev" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 999px; background: #EEF2FB; color: #1F4FE0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-<p class="ans" style="margin: 0 0 20px; font-size: 16px; line-height: 1.9; color: #4A5670">{{f.a}}</p>
-</details>
-</template>
 </div>
 </div>
 </section>
