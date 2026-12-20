@@ -65,10 +65,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 80px 80px"></div>
 <svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset-inline-end: -220px; bottom: -260px; width: 720px; height: 720px; opacity: .35; animation: spin 120s linear infinite"><circle cx="300" cy="300" r="290" fill="none" stroke="#1F4FE0" stroke-width="1" stroke-dasharray="2 10"></circle><circle cx="300" cy="300" r="220" fill="none" stroke="#1F4FE0" stroke-width="1"></circle></svg>
 <nav class="rise" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<a href="#top" aria-label="HAIF" style="display: flex; flex-direction: column; gap: 2px; line-height: 1">
-<span dir="ltr" style="font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 1px">HAIF<sup style="font-size: 11px; font-weight: 600; margin-inline-start: 2px">®</sup></span>
-<span style="font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 600; font-size: 12px; color: #B7C3DD">مصنع هيف للخرسانة والبلك</span>
-</a>
+<a href="#top" aria-label="HAIF — مصنع هيف للخرسانة والبلك" style="display: flex; align-items: center; line-height: 0"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF — مصنع هيف للخرسانة والبلك — Haif Concrete &amp; Block Factory" style="height: 64px; width: auto; display: block"></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
 <template data-sc-for list="{{t.nav}}" as="n" hint-placeholder-count="6"><a href="{{n.href}}">{{n.l}}</a></template>
 <button type="button" onClick="{{toggle}}" aria-label="{{t.switchLabel}}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span style="font-family: {{sf}}">{{t.switch}}</span></button>
@@ -112,6 +109,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 
 <section id="about" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div class="reveal" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<img src="assets/6c8449cf553a03114a7b4a444a61f1a2.png" alt="HAIF — Haif Concrete &amp; Block Factory" style="height: 84px; width: auto; align-self: flex-start; display: block">
 <span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.aboutK}}</span>
 <h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.aboutH}}</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.95; color: #4A5670">{{t.aboutP}}</p>
@@ -240,6 +238,35 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
+<section id="certificates" style="position: relative; background: #07152F; color: #FFFFFF; padding: 120px 32px; overflow: clip">
+<svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset-inline-start: -200px; top: -160px; width: 600px; height: 600px; opacity: .4; animation: spin 110s linear infinite"><circle cx="300" cy="300" r="280" fill="none" stroke="#1F4FE0" stroke-width="1" stroke-dasharray="2 10"></circle><circle cx="300" cy="300" r="200" fill="none" stroke="#1F4FE0" stroke-width="1"></circle></svg>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.certK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.4; font-weight: 700">{{t.certH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.certP}}</p></div>
+<div role="group" aria-label="{{t.certK}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc-for list="{{certTabs}}" as="tb" hint-placeholder-count="4"><button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{tb.bd}}; background: {{tb.bg}}; color: {{tb.fg}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{tb.l}} <span style="opacity: .7; font-family: {{sfn}}">{{tb.n}}</span></button></template>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
+<template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
+<button type="button" class="card pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
+<span class="ph" style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(0,0,0,.8)"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px 4px"><span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #9DB8FF; background: rgba(31,79,224,.25); border-radius: 999px; padding: 3px 10px">{{c.tag}}</span><span style="font-family: {{hf}}; font-size: 17px; font-weight: 700; line-height: 1.5">{{c.h}}</span><span style="font-size: 14px; color: #C9D3E8; line-height: 1.6">{{c.by}}</span></span>
+</button>
+</template>
+</div>
+</div>
+<template data-sc-if value="{{lb.show}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{lb.h}}" style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px">
+<button type="button" onClick="{{closeLb}}" aria-label="{{t.close}}" style="position: absolute; inset: 0; border: 0; background: rgba(4,12,28,.88); cursor: zoom-out"></button>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%">
+<img src="{{lb.img}}" alt="{{lb.h}}" style="max-height: calc(100vh - 140px); max-width: min(760px, 100%); width: auto; height: auto; border-radius: 12px; background: #FFFFFF; box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); display: block">
+<div style="display: flex; align-items: center; gap: 16px; color: #FFFFFF"><span style="font-family: {{hf}}; font-weight: 700; font-size: 17px">{{lb.h}}</span><button type="button" onClick="{{closeLb}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{t.close}}</button></div>
+</div>
+</div>
+</template>
+</section>
+
 <section id="values" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.valK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.valH}}</h2></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
@@ -275,7 +302,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <button class="btn" type="button" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">{{t.send}}</button>
 </form>
 </div>
-<div style="max-width: 1240px; margin: 96px auto 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #A9B6D2"><span>{{t.copy}}</span><span>{{t.country}}</span></div>
+<div style="max-width: 1240px; margin: 96px auto 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #A9B6D2"><img src="assets/3a979c75bf996399b3f030d05b86d68c.png" alt="HAIF" style="height: 56px; width: auto; display: block"><span>{{t.copy}}</span><span>{{t.country}}</span></div>
 </section>
 
 </div>
@@ -391,7 +418,7 @@ class Component extends DCLogic {
     const T = {
       ar: {
         brand: 'مصنع هيف للخرسانة والبلك', parent: 'إحدى شركات هيف القابضة',
-        nav: [{ l: 'من نحن', href: '#about' }, { l: 'منتجاتنا', href: '#products' }, { l: 'المعدات', href: '#equipment' }, { l: 'الهيكل التنظيمي', href: '#structure' }, { l: 'الجودة', href: '#quality' }, { l: 'تواصل', href: '#contact' }],
+        nav: [{ l: 'من نحن', href: '#about' }, { l: 'منتجاتنا', href: '#products' }, { l: 'المعدات', href: '#equipment' }, { l: 'الهيكل التنظيمي', href: '#structure' }, { l: 'الجودة', href: '#quality' }, { l: 'الشهادات', href: '#certificates' }, { l: 'تواصل', href: '#contact' }],
         switch: 'English', switchLabel: 'Switch to English', quote: 'اطلب عرض سعر',
         kicker: 'الدمام · الخبر · الظهران',
         h1a: 'أساسٌ متين', h1b: 'لكل مشروع يُبنى ليبقى',
@@ -399,6 +426,13 @@ class Component extends DCLogic {
         cta1: 'اطلب توريد الآن', cta2: 'استكشف منتجاتنا', engAlt: 'أحد منسوبي مصنع هيف بزي السلامة', isoShort: 'نظام إدارة جودة معتمد',
         mixerTag: 'أسطولنا في الطريق إلى موقعك', mixerAlt: 'خلاطة خرسانة من أسطول مصنع هيف',
         mixerFacts: [{ v: '٣٠', l: 'خلاطة' }, { v: '٩–١٣', l: 'م³ لكل خلاطة' }, { v: '١٠', l: 'مضخات' }],
+        certK: 'الشهادات والاعتمادات', certH: 'موثوقية موثّقة بشهادات رسمية واعتمادات مشاريع', certP: 'شهادات الجودة والتراخيص الحكومية واعتمادات الاستشاريين وخطابات الشكر من عملائنا. اضغط على أي شهادة لعرضها بحجم أكبر.', close: 'إغلاق',
+        certTabs: { all: 'الكل', q: 'الجودة والاعتماد', g: 'الشهادات الحكومية', p: 'اعتمادات المشاريع' },
+        certs2: {
+          c34: ['ISO 9001:2015', 'IAC — شهادة نظام إدارة الجودة'], c35: ['علامة الجودة', 'الهيئة السعودية للمواصفات والمقاييس والجودة'], c53: ['شهادات معايرة أجهزة المختبر', 'جهة معايرة معتمدة من IAS'], c95: ['تصاميم الخلطات الخرسانية', 'وفق منهجية ACI 211.1'], c33: ['ترخيص منشأة صناعية', 'وزارة الصناعة والثروة المعدنية'], c24: ['التصريح البيئي', 'المركز الوطني للرقابة على الالتزام البيئي'],
+          c21: ['شهادة السجل التجاري', 'وزارة التجارة'], c23: ['رخصة النشاط التجاري', 'منصة بلدي'], c26: ['شهادة ضريبة القيمة المضافة', 'هيئة الزكاة والضريبة والجمارك'], c27: ['شهادة الزكاة', 'هيئة الزكاة والضريبة والجمارك'], c28: ['شهادة التوطين', 'وزارة الموارد البشرية والتنمية الاجتماعية'], c29: ['شهادة عضوية', 'الغرفة التجارية'], c30: ['شهادة التأمينات الاجتماعية', 'المؤسسة العامة للتأمينات الاجتماعية'],
+          c42: ['اعتماد مورّد خرسانة', 'مشروع مدن — الاستشاري Egis'], c46: ['اعتماد التأهيل وتصميم الخلطات', 'مشروع لاغونا ريزيدنس، الخبر'], c49: ['خطاب شكر وتقدير', 'شركة مباني عطرة للمقاولات'], c50: ['خطاب شكر وتقدير', 'شركة مشاريع التطوير للتجارة والمقاولات']
+        },
         orgK: 'الهيكل التنظيمي', orgH: 'فريق واحد يدير كل مرحلة من الخلط إلى الصب', orgP: 'إدارات وأقسام متكاملة تحت إشراف مدير الفرع، تتابع الجودة والتشغيل والمعدات والصيانة لتصل خلطتك في موعدها وبمواصفاتها.',
         org: {
           topK: 'الإدارة العليا', top: 'مدير الفرع',
@@ -472,7 +506,7 @@ class Component extends DCLogic {
       },
       en: {
         brand: 'Haif Concrete & Block Factory', parent: 'A Haif Holding company',
-        nav: [{ l: 'About', href: '#about' }, { l: 'Products', href: '#products' }, { l: 'Equipment', href: '#equipment' }, { l: 'Structure', href: '#structure' }, { l: 'Quality', href: '#quality' }, { l: 'Contact', href: '#contact' }],
+        nav: [{ l: 'About', href: '#about' }, { l: 'Products', href: '#products' }, { l: 'Equipment', href: '#equipment' }, { l: 'Structure', href: '#structure' }, { l: 'Quality', href: '#quality' }, { l: 'Certificates', href: '#certificates' }, { l: 'Contact', href: '#contact' }],
         switch: 'العربية', switchLabel: 'التبديل إلى العربية', quote: 'Request a quote',
         kicker: 'Dammam · Khobar · Dhahran',
         h1a: 'Solid foundations', h1b: 'for projects built to last',
@@ -480,6 +514,13 @@ class Component extends DCLogic {
         cta1: 'Order a delivery', cta2: 'Explore our products', engAlt: 'A Haif team member in safety gear', isoShort: 'Certified quality management',
         mixerTag: 'Our fleet, on its way to your site', mixerAlt: 'A concrete mixer truck from the Haif fleet',
         mixerFacts: [{ v: '30', l: 'mixers' }, { v: '9–13', l: 'm³ per truck' }, { v: '10', l: 'pumps' }],
+        certK: 'Certificates & approvals', certH: 'Reliability backed by official certificates and project approvals', certP: 'Quality certificates, government licences, consultant approvals and letters of appreciation from our clients. Select any certificate to view it larger.', close: 'Close',
+        certTabs: { all: 'All', q: 'Quality & accreditation', g: 'Government certificates', p: 'Project approvals' },
+        certs2: {
+          c34: ['ISO 9001:2015', 'IAC — Quality management system'], c35: ['SASO Quality Mark', 'Saudi Standards, Metrology and Quality Org.'], c53: ['Lab calibration certificates', 'IAS-accredited calibration body'], c95: ['Concrete mix designs', 'Per ACI 211.1'], c33: ['Industrial facility licence', 'Ministry of Industry and Mineral Resources'], c24: ['Environmental permit', 'National Center for Environmental Compliance'],
+          c21: ['Commercial registration', 'Ministry of Commerce'], c23: ['Commercial activity licence', 'Balady platform'], c26: ['VAT registration certificate', 'Zakat, Tax and Customs Authority'], c27: ['Zakat certificate', 'Zakat, Tax and Customs Authority'], c28: ['Saudization certificate', 'Ministry of Human Resources'], c29: ['Membership certificate', 'Chamber of Commerce'], c30: ['Social insurance certificate', 'GOSI'],
+          c42: ['Concrete supplier approval', 'MODON project — consultant Egis'], c46: ['Prequalification & mix design approval', 'Laguna Residence, Al Khobar'], c49: ['Letter of appreciation', 'Atra Buildings Contracting Co.'], c50: ['Letter of appreciation', 'Mashariea Al Tatweer Trading & Contracting']
+        },
         orgK: 'Organizational structure', orgH: 'One team running every stage, from batching to pour', orgP: 'Integrated departments under the Branch Manager oversee quality, operations, equipment and maintenance, so your mix arrives on time and on spec.',
         org: {
           topK: 'Senior management', top: 'Branch Manager',
@@ -553,6 +594,19 @@ class Component extends DCLogic {
       }
     };
     const t = T[lang];
+    const CB = { c34: 'd3cd04e11620e64bf22afd55ab4f7f49', c35: '5efe3c6eb44cd1be33d7ecdf6a44d4ac', c53: 'd315f347d8af1fc63ed677c2f194f96a', c95: '72a328e8d620d59c798bf1e045959e05', c33: 'b4124daa0e3acb3ed119ec751450e46e', c24: '0289f94c6fe44d921fd80bd8aca768cb', c21: '1c485bee0182bc614bed3bf75ef43ace', c23: '24418035b6ec388e47a070ae4dbb46c7', c26: 'd8d69163588bdaf6a8e402dd23aee392', c27: 'bbe94d34d6ccfe5414bb24a65de62e37', c28: '1fd75801b732f8e28ca25215ad8a7029', c29: '0427dc76f871f7e77e4a5ad3472b6f3a', c30: '436b26b224192ed6f0b1052c47175294', c42: 'e009d6b3f2d9a696e8666d88b8dcef72', c46: '263f1558599ce060f46f20cb07521d98', c49: 'af5c6527f6d8c1f8e5fc666062d5aa6b', c50: 'bae1f1c100783769dbed882a96c62eb3' };
+    const CG = { q: ['c34', 'c35', 'c53', 'c95', 'c33', 'c24'], g: ['c21', 'c23', 'c26', 'c27', 'c28', 'c29', 'c30'], p: ['c42', 'c46', 'c49', 'c50'] };
+    const allCerts = ['q', 'g', 'p'].flatMap((g) => CG[g].map((k) => ({ k, g })));
+    const ctab = this.state.ctab || 'all';
+    const shown = ctab === 'all' ? allCerts : allCerts.filter((c) => c.g === ctab);
+    const certItems = shown.map(({ k, g }) => ({ img: 'assets/' + CB[k] + '.jpg', h: t.certs2[k][0], by: t.certs2[k][1], tag: t.certTabs[g], aria: t.certs2[k][0] + ' — ' + t.certs2[k][1], open: () => this.setState({ lb: k }) }));
+    const certTabs = ['all', 'q', 'g', 'p'].map((id) => {
+      const on = id === ctab;
+      const n = id === 'all' ? allCerts.length : CG[id].length;
+      return { l: t.certTabs[id], n: ar ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n), on, bg: on ? '#1F4FE0' : 'transparent', fg: '#FFFFFF', bd: on ? '#1F4FE0' : 'rgba(255,255,255,.3)', pick: () => this.setState({ ctab: id }) };
+    });
+    const lbk = this.state.lb;
+    const lb = lbk ? { show: true, img: 'assets/' + CB[lbk] + '.jpg', h: t.certs2[lbk][0] } : { show: false, img: '', h: '' };
     const prodImgs = [img.pour, img.blockm, img.pumps];
     const g = [[img.batching, 'site'], [img.shed, 'fleet'], [img.worker, 'blocks'], [img.plant, 'plant'], [img.pumps, 'pumps'], [img.test, 'lab']];
     const galAlt = ar ? 'صورة من مصنع هيف' : 'Photo from the Haif plant';
@@ -574,6 +628,8 @@ class Component extends DCLogic {
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
       vidRef: this.vidRef,
+      certItems, certTabs, lb, sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
+      closeLb: () => this.setState({ lb: null }),
       toggle: () => this.setState({ lang: ar ? 'en' : 'ar' })
     };
   }
