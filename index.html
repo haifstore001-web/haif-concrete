@@ -107,13 +107,13 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:reduce){.sketch path{stroke-dashoffset:0}}
 .glow{overflow:hidden}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
-.bcard{position:relative;border-radius:22px;border:1px solid rgba(157,184,255,.22);background:#1A4290;isolation:isolate}
+.bcard{color:#FFFFFF;position:relative;border-radius:22px;border:1px solid rgba(157,184,255,.22);background:#1A4290;isolation:isolate}
 .bcard.big{grid-column:span 2;grid-row:span 2}.bcard.wide{grid-column:span 2}
 .bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform 1.2s cubic-bezier(.16,.8,.2,1),opacity .6s;z-index:-1}
 .bcard:hover .bimg{transform:scale(1.06);opacity:1}
 .bshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,47,.88) 6%,rgba(7,21,47,.35) 50%,rgba(7,21,47,0) 80%);z-index:-1}
 .bbody{position:absolute;inset:auto 0 0 0;padding:24px 26px;display:flex;flex-direction:column;gap:4px}
-.bk{color:#9DB8FF;font-size:14px;font-weight:600}
+.bk{color:#BFD0FF;font-size:14px;font-weight:600}
 .bnum{font-family:'Sukar',sans-serif;font-weight:700;font-size:52px;line-height:1.1;display:flex;align-items:baseline;gap:6px}
 .big .bnum{font-size:96px}.bsuf{font-size:.45em;color:#9DB8FF}
 .bl{color:#C9D3E8;font-size:15px;line-height:1.6}
@@ -122,16 +122,16 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
 .steps::before{content:"";position:absolute;top:35px;inset-inline:10%;height:2px;background:linear-gradient(90deg,#1F4FE0,#9DB8FF,#1F4FE0);opacity:.5}
 .step{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
-.sdot{width:70px;height:70px;border-radius:50%;background:#1F4FE0;color:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 8px #12357A,0 0 0 9px rgba(31,79,224,.25),0 18px 36px -12px rgba(31,79,224,.7);transition:transform .5s cubic-bezier(.16,.8,.2,1)}
+.sdot{width:70px;height:70px;border-radius:50%;background:#1F4FE0;color:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 8px #F4F6FB,0 0 0 9px rgba(31,79,224,.25),0 18px 36px -12px rgba(31,79,224,.7);transition:transform .5s cubic-bezier(.16,.8,.2,1)}
 .step:hover .sdot{transform:translateY(-4px) scale(1.06)}
-.scard{align-self:stretch;background:#1A4290;border:1px solid rgba(157,184,255,.18);border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -34px rgba(0,0,0,.8);border-top:3px solid #1F4FE0;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
+.scard{align-self:stretch;background:#FFFFFF;border:1px solid #E1E6F2;border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -34px rgba(7,21,47,.35);border-top:3px solid #1F4FE0;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
 .step:hover .scard{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(7,21,47,.45)}
-.snum{font-family:'Sukar',sans-serif;font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.4px #8FAEFF}
+.snum{font-family:'Sukar',sans-serif;font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.4px #1F4FE0}
 @media (max-width:980px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{top:0;bottom:0;inset-inline-start:34px;inset-inline-end:auto;width:2px;height:auto}.step{flex-direction:row;align-items:flex-start}.sdot{flex:none}}
 .pmask{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .partners{list-style:none;margin:0;padding:0;display:flex;gap:18px;width:max-content}
 .pmask:hover .partners{animation-play-state:paused}
-.pcard{flex:none;width:210px;height:110px;border-radius:18px;display:grid;place-items:center;padding:18px;box-sizing:border-box;box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+.pcard{flex:none;width:210px;height:110px;border-radius:18px;display:grid;place-items:center;padding:18px;box-sizing:border-box;border:1px solid #E1E6F2;box-shadow:0 20px 40px -30px rgba(7,21,47,.35)}
 .pcard img{max-width:84%;width:auto;height:auto;object-fit:contain;display:block}
 @media (max-width:560px){.pcard{width:160px;height:90px}}
 .truck-in{animation:truckin 1.6s cubic-bezier(.16,.8,.2,1) .3s both}@keyframes truckin{from{opacity:0;transform:translateX(var(--tx,40px))}}@media (prefers-reduced-motion:reduce){.truck-in{animation:none}}
@@ -205,10 +205,10 @@ section{padding-top:64px!important;padding-bottom:64px!important}
 </div>
 </header>
 
-<section id="figures" aria-label="{{t.figK}}" style="position: relative; background: #0E2C66; color: #FFFFFF; padding: 40px 32px 150px; overflow: clip">
-<img src="assets/c4c5cee06efd3aa3eac917358bf72baf.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-start: -160px; top: 20px; width: 640px; opacity: .22; animation: spin 140s linear infinite">
+<section id="figures" aria-label="{{t.figK}}" style="position: relative; background: #F4F6FB; color: #0E2C66; padding: 40px 32px 150px; overflow: clip">
+<img src="assets/d6ca10ccb84404c182466b12c99e2a8b.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-start: -160px; top: 20px; width: 640px; opacity: .22; animation: spin 140s linear infinite">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.figK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 42px); line-height: 1.35; font-weight: 700">{{t.figH}}</h2></div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.figK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 42px); line-height: 1.35; font-weight: 700">{{t.figH}}</h2></div>
 <div class="bento">
 <template data-sc-for list="{{bento}}" as="b" hint-placeholder-count="6">
 <div class="bcard glow reveal {{b.cls}}">
@@ -221,8 +221,8 @@ section{padding-top:64px!important;padding-bottom:64px!important}
 </div>
 </section>
 
-<section id="partners" aria-label="{{t.ptK}}" style="position: relative; background: #12357A; padding: 56px 0 60px; overflow: hidden; border-block: 1px solid rgba(157,184,255,.14)">
-<div style="max-width: 1240px; margin: 0 auto 28px; padding: 0 32px; display: flex; align-items: center; gap: 18px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px; white-space: nowrap">{{t.ptK}}</span><span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient({{heroGrad}}, rgba(157,184,255,.35), transparent)"></span></div>
+<section id="partners" aria-label="{{t.ptK}}" style="position: relative; background: #FFFFFF; padding: 56px 0 60px; overflow: hidden; border-block: 1px solid #E1E6F2">
+<div style="max-width: 1240px; margin: 0 auto 28px; padding: 0 32px; display: flex; align-items: center; gap: 18px"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px; white-space: nowrap">{{t.ptK}}</span><span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient({{heroGrad}}, rgba(31,79,224,.35), transparent)"></span></div>
 <div class="pmask">
 <ul class="partners" style="animation: {{marquee}} 42s linear infinite">
 <template data-sc-for list="{{partners}}" as="pt" hint-placeholder-count="14"><li class="pcard" style="background: {{pt.bg}}"><img src="{{pt.img}}" alt="{{pt.n}}" loading="lazy" style="max-height: {{pt.h}}"></li></template>
@@ -281,15 +281,15 @@ section{padding-top:64px!important;padding-bottom:64px!important}
 </div>
 </section>
 
-<section id="process" style="position: relative; background: #12357A; color: #FFFFFF; padding: 130px 32px; overflow: clip">
-<img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset-inline-end: -60px; top: 10px; width: 760px; opacity: .2">
+<section id="process" style="position: relative; background: #F4F6FB; color: #0E2C66; padding: 130px 32px; overflow: clip">
+<img src="assets/d6ca10ccb84404c182466b12c99e2a8b.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset-inline-end: -60px; top: 10px; width: 760px; opacity: .2">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #8FAEFF; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #B8C3DA">{{t.prP}}</p></div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #4A5670">{{t.prP}}</p></div>
 <ol class="steps">
 <template data-sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
 <li class="step pop">
 <span class="sdot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{st.ic}}"></path></svg></span>
-<div class="scard"><span class="snum">{{st.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{st.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #B8C3DA">{{st.p}}</p></div>
+<div class="scard"><span class="snum">{{st.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{st.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A5670">{{st.p}}</p></div>
 </li>
 </template>
 </ol>
