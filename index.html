@@ -86,6 +86,34 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 @keyframes draw{to{stroke-dashoffset:0}}
 @supports (animation-timeline: view()){.sketch path{animation:draw linear both;animation-timeline:view();animation-range:cover var(--s) cover var(--e)}}
 @media (prefers-reduced-motion:reduce){.sketch path{stroke-dashoffset:0}}
+.glow{overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
+.bcard{position:relative;border-radius:22px;border:1px solid rgba(157,184,255,.22);background:#0C2350;isolation:isolate}
+.bcard.big{grid-column:span 2;grid-row:span 2}.bcard.wide{grid-column:span 2}
+.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.2s cubic-bezier(.16,.8,.2,1),opacity .6s;z-index:-1}
+.bcard:hover .bimg{transform:scale(1.06);opacity:.7}
+.bshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,47,.96) 8%,rgba(7,21,47,.55) 60%,rgba(7,21,47,.25));z-index:-1}
+.bbody{position:absolute;inset:auto 0 0 0;padding:24px 26px;display:flex;flex-direction:column;gap:4px}
+.bk{color:#9DB8FF;font-size:14px;font-weight:600}
+.bnum{font-family:'Sukar',sans-serif;font-weight:700;font-size:52px;line-height:1.1;display:flex;align-items:baseline;gap:6px}
+.big .bnum{font-size:96px}.bsuf{font-size:.45em;color:#9DB8FF}
+.bl{color:#C9D3E8;font-size:15px;line-height:1.6}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}.big .bnum{font-size:72px}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.bcard.big,.bcard.wide{grid-column:auto;grid-row:span 1}.big .bnum{font-size:60px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:35px;inset-inline:10%;height:2px;background:linear-gradient(90deg,#1F4FE0,#9DB8FF,#1F4FE0);opacity:.5}
+.step{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.sdot{width:70px;height:70px;border-radius:50%;background:#1F4FE0;color:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 8px #F4F6FB,0 0 0 9px rgba(31,79,224,.25),0 18px 36px -12px rgba(31,79,224,.7);transition:transform .5s cubic-bezier(.16,.8,.2,1)}
+.step:hover .sdot{transform:translateY(-4px) scale(1.06)}
+.scard{align-self:stretch;background:#FFFFFF;border:1px solid #E1E6F2;border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -34px rgba(7,21,47,.35);border-top:3px solid #1F4FE0;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
+.step:hover .scard{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(7,21,47,.45)}
+.snum{font-family:'Sukar',sans-serif;font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.4px #1F4FE0}
+@media (max-width:980px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{top:0;bottom:0;inset-inline-start:34px;inset-inline-end:auto;width:2px;height:auto}.step{flex-direction:row;align-items:flex-start}.sdot{flex:none}}
+.partners{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.pcard{width:calc((100% - 54px)/4);min-width:200px;height:150px;border:1px solid #E1E6F2;border-radius:20px;display:grid;place-items:center;padding:24px;box-sizing:border-box;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
+.pcard img{max-width:82%;width:auto;height:auto;object-fit:contain;display:block}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(7,21,47,.4)}
+@media (max-width:560px){.pcard{width:calc(50% - 9px);min-width:0;height:120px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -98,7 +126,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div dir="{{dir}}" lang="{{lang}}" style="font-family: {{bf}}; color: #07152F; background: #FFFFFF; overflow-x: clip">
 
 <header style="position: relative; background-color: #07152F; color: #FFFFFF; overflow: hidden">
-<video src="assets/3f1423f3141d4b46c5a8af87d8bdef2e.mp4" poster="assets/5695614bc196672488400cadd95c7f8f.jpg" ref="{{vidRef}}" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38"></video>
+<img class="par" src="assets/3c836235bc6e000fa91bce06756db2e6.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; opacity: .42">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,47,.55) 0%, rgba(7,21,47,.78) 55%, #07152F 100%), linear-gradient({{heroGrad}}, rgba(7,21,47,.9) 0%, rgba(7,21,47,.2) 70%)"></div>
 <div class="progress" aria-hidden="true" style="transform-origin: {{porig}}"></div>
 <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 80px 80px"></div>
@@ -111,31 +139,43 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </div>
 </nav>
-<div id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 150px 32px 96px; min-height: 760px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 150px 32px 72px; min-height: 720px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <span class="rise d1" style="align-self: flex-start; border: 1px solid rgba(157,184,255,.4); color: #9DB8FF; padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 500">{{t.kicker}}</span>
 <h1 class="rise d2" style="margin: 0; font-family: {{hf}}; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: {{hlh}}; letter-spacing: {{track}}">{{t.h1a}}<br><span style="color: #6F95FF">{{t.h1b}}</span></h1>
 <p class="rise d3" style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.lead}}</p>
 </div>
 <div class="rise d3" style="flex: 1 1 520px; min-width: 0; position: relative">
-<div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 56px 16px 68px; overflow: clip; background: radial-gradient(ellipse at 50% 62%, #163A85 0%, #0B2150 52%, #07152F 100%); border: 1px solid rgba(157,184,255,.28); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
-<div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(31,79,224,.28); color: #DCE5FF; border: 1px solid rgba(157,184,255,.3); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600"><span style="position: relative; width: 8px; height: 8px"><span class="halo" style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span></span>{{t.mixerTag}}</span></div>
-<div style="position: relative; aspect-ratio: 988 / 860; margin-top: -8px">
-<video src="assets/b8af49c60f1640a760a6d024f546a00e.mp4" poster="assets/1f343418a12d379c0d98dd882805b39f.jpg" ref="{{vidRef}}" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-label="{{t.mixerAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; mix-blend-mode: screen"></video>
+<div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 64px 16px 68px; overflow: clip; background: #FFFFFF; border: 1px solid rgba(255,255,255,.6); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
+<div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(31,79,224,.1); color: #1F4FE0; border: 1px solid rgba(31,79,224,.25); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600"><span style="position: relative; width: 8px; height: 8px"><span class="halo" style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span></span>{{t.mixerTag}}</span></div>
+<div style="position: relative; aspect-ratio: 1638 / 820; margin-top: 24px">
+<video src="assets/a65518e88df0ef957b15df2afee2fce1.mp4" poster="assets/6854b44ddac1c1151d565d0a3c00bcc9.jpg" ref="{{vidRef}}" muted="muted" loop="loop" playsinline="playsinline" preload="auto" aria-label="{{t.mixerAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block"></video>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #FFFFFF; font-size: 14px">
-<template data-sc-for list="{{t.mixerFacts}}" as="mf" hint-placeholder-count="3"><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 20px; color: #9DB8FF">{{mf.v}}</span><span style="color: #C9D3E8">{{mf.l}}</span></span></template>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #07152F; font-size: 14px">
+<template data-sc-for list="{{t.mixerFacts}}" as="mf" hint-placeholder-count="3"><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 20px; color: #1F4FE0">{{mf.v}}</span><span style="color: #4A5670">{{mf.l}}</span></span></template>
 </div>
 </div>
 <div style="position: absolute; bottom: -28px; inset-inline-start: 28px; background: #FFFFFF; color: #07152F; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; animation: bob 6s ease-in-out infinite; box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); border: 1px solid #E1E6F2"><span style="width: 40px; height: 40px; border-radius: 12px; background: #1F4FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 15px">ISO 9001:2015</span><span style="font-size: 13px; color: #4A5670">{{t.isoShort}}</span></span></div>
 </div>
 </div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 32px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(255,255,255,.14); background-clip: content-box">
-<template data-sc-for list="{{t.stats}}" as="s" hint-placeholder-count="4">
-<div class="rise d3" style="background: #07152F; padding: 28px 24px"><div style="font-family: {{hf}}; font-size: 44px; font-weight: 700; line-height: 1.5; display: flex; align-items: baseline; gap: 4px"><span class="cnt {{cntCls}}" style="--to: {{s.to}}"></span><span style="color: #6F95FF; font-size: 28px">{{s.suf}}</span></div><div style="color: #B7C3DD; font-size: 15px; line-height: 1.6">{{s.l}}</div></div>
+</header>
+
+<section id="figures" aria-label="{{t.figK}}" style="position: relative; background: #07152F; color: #FFFFFF; padding: 40px 32px 150px; overflow: clip">
+<img src="assets/c4c5cee06efd3aa3eac917358bf72baf.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-start: -180px; top: 40px; width: 520px; opacity: .1; animation: spin 140s linear infinite">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.figK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 42px); line-height: 1.35; font-weight: 700">{{t.figH}}</h2></div>
+<div class="bento">
+<template data-sc-for list="{{bento}}" as="b" hint-placeholder-count="6">
+<div class="bcard glow reveal {{b.cls}}">
+<img src="{{b.img}}" alt="" loading="lazy" class="bimg" style="object-position: {{b.pos}}">
+<div class="bshade"></div>
+<div class="bbody"><span class="bk">{{b.k}}</span><span class="bnum"><span class="cnt cnt-en" style="--to: {{b.to}}"></span><span class="bsuf">{{b.suf}}</span></span><span class="bl">{{b.l}}</span></div>
+</div>
 </template>
 </div>
-</header>
+</div>
+<img src="assets/008d4e0a5ce1fe7124eea86a146e2478.svg" alt="" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 36px; display: block">
+</section>
 
 <section id="about" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div class="reveal" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -168,23 +208,18 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="process" style="position: relative; background: #07152F; color: #FFFFFF; padding: 130px 32px; overflow: clip">
-<img class="par" src="assets/0289c86e575a9aeee83a57dda294bb0f.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #07152F 0%, rgba(7,21,47,.6) 35%, rgba(7,21,47,.7) 70%, #07152F 100%)"></div>
+<section id="process" style="position: relative; background: #F4F6FB; color: #07152F; padding: 130px 32px; overflow: clip">
+<img src="assets/a863a7a7ca4e0bbba52e493d0b633f56.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-end: -60px; top: 20px; width: 640px; opacity: .14">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(32px, 4vw, 56px); line-height: 1.3; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.prP}}</p></div>
-<div style="position: relative">
-<span class="hb wide-only" style="position: absolute; top: 31px; left: 9%; right: 9%; background: rgba(255,255,255,.18)"><span class="ln-fill" style="background: #6F95FF"></span><span class="ln-flow"></span></span>
-<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px">
-<template data-sc-for list="{{t.steps}}" as="st" hint-placeholder-count="5">
-<div class="glow pop" style="border-radius: 22px; padding: 0 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
-<span style="width: 64px; height: 64px; border-radius: 999px; background: #1F4FE0; box-shadow: 0 0 0 8px rgba(31,79,224,.22), 0 20px 40px -10px rgba(31,79,224,.8); display: flex; align-items: center; justify-content: center; font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 20px">{{st.n}}</span>
-<span style="font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{st.h}}</span>
-<span style="font-size: 15px; line-height: 1.8; color: #C9D3E8">{{st.p}}</span>
-</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #4A5670">{{t.prP}}</p></div>
+<ol class="steps">
+<template data-sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<li class="step pop">
+<span class="sdot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{st.ic}}"></path></svg></span>
+<div class="scard"><span class="snum">{{st.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{st.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A5670">{{st.p}}</p></div>
+</li>
 </template>
-</div>
-</div>
+</ol>
 </div>
 </section>
 
@@ -341,6 +376,16 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="reveal" style="display: flex; flex-direction: column; gap: 18px"><span style="font-size: 15px; font-weight: 600; color: #DCE5FF">{{t.objK}}</span>
 <template data-sc-for list="{{t.objectives}}" as="o" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l4 4 10-10"></path></svg><span>{{o}}</span></div></template>
 </div>
+</div>
+</section>
+
+<section id="partners" style="position: relative; background: #FFFFFF; padding: 110px 32px; overflow: clip">
+<img src="assets/d6ca10ccb84404c182466b12c99e2a8b.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-end: -200px; bottom: -220px; width: 560px; opacity: .1">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.ptK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.ptH}}</h2></div>
+<ul class="partners">
+<template data-sc-for list="{{partners}}" as="pt" hint-placeholder-count="7"><li class="pcard glow pop" style="background: {{pt.bg}}"><img src="{{pt.img}}" alt="{{pt.n}}" loading="lazy" style="max-height: {{pt.h}}"></li></template>
+</ul>
 </div>
 </section>
 
@@ -520,14 +565,14 @@ class Component extends DCLogic {
     const T = {
       ar: {
         brand: 'مصنع هيف للخرسانة والبلك', parent: 'إحدى شركات هيف القابضة',
-        nav: [{ l: 'من نحن', href: '#about' }, { l: 'منتجاتنا', href: '#products' }, { l: 'المعدات', href: '#equipment' }, { l: 'الهيكل التنظيمي', href: '#structure' }, { l: 'الجودة', href: '#quality' }, { l: 'الشهادات', href: '#certificates' }, { l: 'تواصل', href: '#contact' }],
+        nav: [{ l: 'من نحن', href: '#about' }, { l: 'منتجاتنا', href: '#products' }, { l: 'المعدات', href: '#equipment' }, { l: 'الهيكل التنظيمي', href: '#structure' }, { l: 'الجودة', href: '#quality' }, { l: 'الشهادات', href: '#certificates' }, { l: 'شركاؤنا', href: '#partners' }, { l: 'تواصل', href: '#contact' }],
         switch: 'English', switchLabel: 'Switch to English', quote: 'اطلب عرض سعر',
         kicker: 'الدمام · المنطقة الشرقية',
         h1a: 'مصنع هيف', h1b: 'للخرسانة الجاهزة والبلك',
         lead: 'شركة هيف بن حسين بن سليم للخرسانة الجاهزة، إحدى شركات هيف القابضة، متخصصة في إنتاج وتوريد الخرسانة الجاهزة والبلك وخدمات الضخ في المنطقة الشرقية.',
         cta1: 'اطلب توريد الآن', cta2: 'استكشف منتجاتنا', engAlt: 'أحد منسوبي مصنع هيف بزي السلامة', isoShort: 'نظام إدارة جودة معتمد',
         mixerTag: 'أسطول النقل', mixerAlt: 'خلاطة خرسانة من أسطول مصنع هيف',
-        mixerFacts: [{ v: '٣٠', l: 'خلاطة' }, { v: '٩–١٣', l: 'م³ لكل خلاطة' }, { v: '١٠', l: 'مضخات' }],
+        mixerFacts: [{ v: '30', l: 'خلاطة' }, { v: '9–13', l: 'م³ لكل خلاطة' }, { v: '10', l: 'مضخات' }],
         navLabel: 'القائمة الرئيسية', wa: 'تواصل عبر واتساب', waSend: 'أرسل طلبك عبر واتساب', call: 'اتصل بنا', orderNow: 'اطلب الآن',
         prK: 'آلية التوريد', prH: 'مراحل التوريد', prP: 'تمر عملية التوريد بالمراحل الآتية.',
         steps: [
@@ -541,9 +586,9 @@ class Component extends DCLogic {
         faq: [
           { q: 'كيف أطلب عرض سعر؟', a: 'عبّئ نموذج طلب عرض السعر في أسفل الصفحة، أو تواصل معنا بالهاتف أو واتساب، وسيرد عليك فريق المبيعات بعرض سعر وجدول توريد.' },
           { q: 'ما الذي يحدد سعر المتر المكعب؟', a: 'صنف الخرسانة ومواصفاتها، والكمية المطلوبة، وموقع المشروع، والحاجة إلى خدمة الضخ.' },
-          { q: 'هل توفرون خدمة الضخ؟', a: 'نعم، لدينا ١٠ مضخات ألمانية من شوينج وبوتزمايستر بأطوال مختلفة تناسب الأدوار العالية والمواقع المعقدة.' },
-          { q: 'كيف تحافظون على جودة الخرسانة في الصيف؟', a: 'نستخدم شيلر تبريد من كارير بسعة ١٢٠ طناً، وعوازل حرارة ورش مياه على خانات البحص والرمل، ونفحص الحرارة والهبوط لكل خلاطة قبل خروجها.' },
-          { q: 'ما الشهادات التي يحملها المصنع؟', a: 'شهادة الأيزو ٩٠٠١:٢٠١٥ وترخيص علامة الجودة من الهيئة السعودية للمواصفات والمقاييس والجودة، إضافة إلى الشهادات الحكومية واعتمادات المشاريع المعروضة في قسم الشهادات.' }
+          { q: 'هل توفرون خدمة الضخ؟', a: 'نعم، لدينا 10 مضخات ألمانية من شوينج وبوتزمايستر بأطوال مختلفة تناسب الأدوار العالية والمواقع المعقدة.' },
+          { q: 'كيف تحافظون على جودة الخرسانة في الصيف؟', a: 'نستخدم شيلر تبريد من كارير بسعة 120 طناً، وعوازل حرارة ورش مياه على خانات البحص والرمل، ونفحص الحرارة والهبوط لكل خلاطة قبل خروجها.' },
+          { q: 'ما الشهادات التي يحملها المصنع؟', a: 'شهادة الأيزو 9001:2015 وترخيص علامة الجودة من الهيئة السعودية للمواصفات والمقاييس والجودة، إضافة إلى الشهادات الحكومية واعتمادات المشاريع المعروضة في قسم الشهادات.' }
         ],
         pourK: 'من الخلاطة إلى موقعك', pourH: 'خرسانة تصل كما صُمّمت', pourP: 'من لحظة التحميل في المصنع حتى آخر صبّة في موقعك، نتابع كل خلاطة لتصل الخرسانة بالمواصفات المعتمدة وفي الموعد المتفق عليه.',
         pourPts: ['التحكم في حرارة الخرسانة صيفاً بالتبريد', 'فحص الهبوط والحرارة لكل خلاطة قبل خروجها', 'أسطول حديث يغطي الدمام والخبر والظهران'],
@@ -559,7 +604,7 @@ class Component extends DCLogic {
         org: {
           topK: 'الإدارة العليا', top: 'مدير الفرع',
           acc: { h: 'مدير الحسابات', roles: ['مشغل بيانات', 'أمين الصندوق'] },
-          fac: { h: 'مدير المصنع', roles: ['يشرف على ٥ أقسام تشغيلية'] },
+          fac: { h: 'مدير المصنع', roles: ['يشرف على 5 أقسام تشغيلية'] },
           qc: { h: 'ضبط الجودة', roles: ['مدير جودة', 'مشرف جودة', 'فني مختبر'] },
           depts: [
             { n: '01', h: 'الموارد البشرية', roles: ['مدير الموارد البشرية'] },
@@ -570,7 +615,9 @@ class Component extends DCLogic {
           ]
         },
         ring: 'الجودة · الالتزام · المتانة · السلامة · الكفاءة · التميز · الجودة · الالتزام · المتانة · السلامة ·',
-        stats: [{ to: 30, suf: '', l: 'خلاطة مرسيدس أكتروس بسعة ٩–١٣ م³' }, { to: 10, suf: '', l: 'مضخات شوينج وبوتزمايستر الألمانية' }, { to: 120, suf: 'طن', l: 'سعة شيلر التبريد من كارير' }, { to: 6, suf: '', l: 'سايلوهات أسمنت ومايكروسيليكا' }, { to: 17, suf: '', l: 'شهادة واعتماد' }],
+        stats: [{ to: 30, suf: '', k: 'الأسطول', l: 'خلاطة مرسيدس أكتروس بسعة 9–13 م³' }, { to: 10, suf: '', k: 'الضخ', l: 'مضخة ألمانية من شوينج وبوتزمايستر' }, { to: 120, suf: 'طن', k: 'التبريد', l: 'سعة شيلر التبريد من كارير' }, { to: 6, suf: '', k: 'التخزين', l: 'سايلوهات أسمنت ومايكروسيليكا' }, { to: 17, suf: '', k: 'الاعتماد', l: 'شهادة واعتماد' }],
+        figK: 'المصنع بالأرقام', figH: 'القدرات التشغيلية', ptK: 'شركاؤنا', ptH: 'من الجهات التي نتعامل معها',
+        ptNames: ['شركة الحفي للمقاولات', 'شركة البابطين للمقاولات', 'نبراس الخليج', 'شركة محمد بن لادن', 'شركة إنماء البلاد للمقاولات', 'تجمع المعماريين الدولي', 'أنساب'],
         marquee: 'خرسانة جاهزة ✦ بلك بمواصفات قياسية ✦ خدمة ضخ ✦ مختبر متكامل ✦ تبريد صيفي للخرسانة ✦ ورشة صيانة داخلية ✦',
         aboutK: 'المقدمة', aboutH: 'شركة هيف بن حسين بن سليم للخرسانة الجاهزة',
         aboutP: 'نحرص على تقديم خدمات عالية الجودة تلبي احتياجات عملاء المصنع وفق القوانين والأنظمة والمواصفات، ونلتزم بتطبيق نظام إدارة الجودة وتطويره المستمر بما يتوافق مع مواصفات الأيزو العالمية، مع دعم وتدريب جميع العاملين لتحقيق مستوى الكفاءة المطلوب.',
@@ -584,23 +631,23 @@ class Component extends DCLogic {
         ],
         eqK: 'المعدات', eqH: 'معدات المصنع', eqP: 'معدات الخلط والتخزين والنقل والضخ والفحص.',
         equip: [
-          { n: '01', h: 'خلاطتان مركزيتان سيكوما', p: 'إيطالية توين شفت، سعة كل منها ٣ م³.' },
-          { n: '02', h: '٩ خانات للبحص والرمل', p: 'بعوازل حرارة ومضخات رش مياه للحفاظ على البرودة والنظافة.' },
-          { n: '03', h: 'سايلوهات التخزين', p: '٤ سايلوهات سعة ٣٠ طناً لكل منها، وسايلوهان للمايكروسيليكا.' },
-          { n: '04', h: 'شيلر تبريد كارير', p: 'سعة ١٢٠ طناً، صناعة أمريكية.' },
+          { n: '01', h: 'خلاطتان مركزيتان سيكوما', p: 'إيطالية توين شفت، سعة كل منها 3 م³.' },
+          { n: '02', h: '9 خانات للبحص والرمل', p: 'بعوازل حرارة ومضخات رش مياه للحفاظ على البرودة والنظافة.' },
+          { n: '03', h: 'سايلوهات التخزين', p: '4 سايلوهات سعة 30 طناً لكل منها، وسايلوهان للمايكروسيليكا.' },
+          { n: '04', h: 'شيلر تبريد كارير', p: 'سعة 120 طناً، صناعة أمريكية.' },
           { n: '05', h: 'ورشة صيانة متكاملة', p: 'فريق ذو كفاءة وخبرة لصيانة المحطات والمعدات.' },
           { n: '06', h: 'مختبر متكامل', p: 'بمواصفات عالية معتمدة لفحص المواد والعينات.' },
           { n: '07', h: 'مستودع قطع الغيار', p: 'تخزين متكامل لقطع غيار المعدات والمحطات.' },
-          { n: '08', h: '٣٠ خلاطة مرسيدس أكتروس', p: 'حديثة بحمولة تتراوح من ٩ إلى ١٣ م³.' },
-          { n: '09', h: '١٠ مضخات ألمانية', p: 'من شوينج وبوتزمايستر بموديلات حديثة وأطوال مختلفة.' }
+          { n: '08', h: '30 خلاطة مرسيدس أكتروس', p: 'حديثة بحمولة تتراوح من 9 إلى 13 م³.' },
+          { n: '09', h: '10 مضخات ألمانية', p: 'من شوينج وبوتزمايستر بموديلات حديثة وأطوال مختلفة.' }
         ],
         galK: 'المصنع', galH: 'صور من المصنع',
         qK: 'ضبط الجودة', qH: 'إجراءات ضبط الجودة',
         qP: 'يطبّق المصنع إجراءات فحص للمواد الخام والخلطات والعينات وفق المواصفات المعتمدة.',
         qSteps: [
-          { n: '١', p: 'مراقبة جودة المواد الخام وفحصها في مختبراتنا، مع اختبارات دورية وتحليل دائم للنتائج وتقارير شهرية.' },
-          { n: '٢', p: 'التحقق من كل خلاطة قبل خروجها من المصنع، وفحص العينات للتحكم في الهبوط ودرجة الحرارة.' },
-          { n: '٣', p: 'تجهيز العينات بوضعها في الماء بدرجة حرارة مناسبة صيفاً أو شتاءً للتكسير ومتابعة النتائج.' }
+          { n: '1', p: 'مراقبة جودة المواد الخام وفحصها في مختبراتنا، مع اختبارات دورية وتحليل دائم للنتائج وتقارير شهرية.' },
+          { n: '2', p: 'التحقق من كل خلاطة قبل خروجها من المصنع، وفحص العينات للتحكم في الهبوط ودرجة الحرارة.' },
+          { n: '3', p: 'تجهيز العينات بوضعها في الماء بدرجة حرارة مناسبة صيفاً أو شتاءً للتكسير ومتابعة النتائج.' }
         ],
         labAlt1: 'جهاز اختبار الضغط في مختبر المصنع', labAlt2: 'جهاز فحص في المختبر', labAlt3: 'أحواض معالجة العينات بالماء',
         certs: [
@@ -621,14 +668,14 @@ class Component extends DCLogic {
         objK: 'أهدافنا',
         objectives: ['تأمين أفضل المواد الأساسية لصناعة الخرسانة التي تُظهر الجودة العالية لمنتجنا.', 'تعزيز الابتكار ورفع مستوى خدمة العملاء بالالتزام بالمواعيد والمواصفات.', 'التطوير المستمر لكفاءة نظام إدارة الجودة وخدمة كبرى شركات المقاولات.', 'توفير الحلول المناسبة بكفاءة عالية وتأمين أسطول من المضخات والخلاطات الجديدة.'],
         cK: 'التواصل', cH: 'طلب عرض سعر', cP: 'لطلب عرض سعر يُرجى تعبئة النموذج، وسيتواصل معكم قسم المبيعات.',
-        addr: 'شارع ٣٥ب، حي الخدمات المساندة، الدمام ٣٤٣٥٤', phoneL: 'الهاتف:', mailL: 'البريد:',
+        addr: 'شارع 35ب، حي الخدمات المساندة، الدمام 34354', phoneL: 'الهاتف:', mailL: 'البريد:',
         fields: [{ l: 'الاسم', type: 'text' }, { l: 'الجهة / الشركة', type: 'text' }, { l: 'رقم الجوال', type: 'tel' }, { l: 'الكمية التقريبية (م³)', type: 'text' }, { l: 'موقع المشروع', type: 'text' }],
         typeL: 'نوع الطلب', types: ['خرسانة جاهزة', 'بلك', 'خرسانة مع خدمة ضخ'], send: 'إرسال الطلب',
-        copy: '© ٢٠٢٦ شركة هيف بن حسين بن سليم للخرسانة الجاهزة — هيف القابضة', country: 'الدمام، المملكة العربية السعودية'
+        copy: '© 2026 شركة هيف بن حسين بن سليم للخرسانة الجاهزة — هيف القابضة', country: 'الدمام، المملكة العربية السعودية'
       },
       en: {
         brand: 'Haif Concrete & Block Factory', parent: 'A Haif Holding company',
-        nav: [{ l: 'About', href: '#about' }, { l: 'Products', href: '#products' }, { l: 'Equipment', href: '#equipment' }, { l: 'Structure', href: '#structure' }, { l: 'Quality', href: '#quality' }, { l: 'Certificates', href: '#certificates' }, { l: 'Contact', href: '#contact' }],
+        nav: [{ l: 'About', href: '#about' }, { l: 'Products', href: '#products' }, { l: 'Equipment', href: '#equipment' }, { l: 'Structure', href: '#structure' }, { l: 'Quality', href: '#quality' }, { l: 'Certificates', href: '#certificates' }, { l: 'Partners', href: '#partners' }, { l: 'Contact', href: '#contact' }],
         switch: 'العربية', switchLabel: 'التبديل إلى العربية', quote: 'Request a quote',
         kicker: 'Dammam · Eastern Province',
         h1a: 'Haif Factory', h1b: 'for Ready-Mix Concrete and Blocks',
@@ -678,7 +725,9 @@ class Component extends DCLogic {
           ]
         },
         ring: 'QUALITY · COMMITMENT · DURABILITY · SAFETY · EFFICIENCY · EXCELLENCE · QUALITY · COMMITMENT · ',
-        stats: [{ to: 30, suf: '', l: 'Mercedes Actros mixers, 9–13 m³' }, { to: 10, suf: '', l: 'Schwing & Putzmeister German pumps' }, { to: 120, suf: 't', l: 'Carrier cooling chiller capacity' }, { to: 6, suf: '', l: 'Cement and microsilica silos' }, { to: 17, suf: '', l: 'Certificates and approvals' }],
+        stats: [{ to: 30, suf: '', k: 'Fleet', l: 'Mercedes Actros mixers, 9–13 m³' }, { to: 10, suf: '', k: 'Pumping', l: 'Schwing and Putzmeister German pumps' }, { to: 120, suf: 't', k: 'Cooling', l: 'Carrier chiller capacity' }, { to: 6, suf: '', k: 'Storage', l: 'Cement and microsilica silos' }, { to: 17, suf: '', k: 'Accreditation', l: 'Certificates and approvals' }],
+        figK: 'The factory in figures', figH: 'Operational capacity', ptK: 'Our partners', ptH: 'Organizations we work with',
+        ptNames: ['Alhufi Contracting', 'Babtain Contracting Company', 'Nibras Gulf', 'Mohammed Binladin Co.', 'Inmaa Albilad Contracting Co.', 'Architects International Group', 'Ansab'],
         marquee: 'Ready-mix concrete ✦ Standard blocks ✦ Pumping service ✦ In-house laboratory ✦ Summer concrete cooling ✦ On-site workshop ✦',
         aboutK: 'Introduction', aboutH: 'Haif Bin Hussain Bin Saleem Ready Mix Concrete Co.',
         aboutP: 'We provide high-quality services that meet our customers’ needs in line with applicable laws, regulations and specifications. We apply and continuously develop our quality management system to international ISO standards, and we train and support every employee to reach the required level of efficiency.',
@@ -735,6 +784,11 @@ class Component extends DCLogic {
         copy: '© 2026 Haif Bin Hussain Bin Saleem Ready Mix Concrete Co. — Haif Holding', country: 'Dammam, Saudi Arabia'
       }
     };
+
+    const BIMG = { fleet: B + '65f9fdd7463b067b6e11c4070b8fe1d4.jpg', pump: B + '94d5ed909e1341d732a76645a505ef69.jpg', plant: B + 'f8d47b5e62180b0549601cc8098e9131.jpg', batch: B + '02316ac4c8fa6761256206d0e6d0ca4b.jpg', truck: B + '3c836235bc6e000fa91bce06756db2e6.jpg', lab: B + '52a936aa706236c52b4c6cede81a87ce.jpg' };
+    const bmeta = [['big', BIMG.fleet, 'center 60%'], ['', BIMG.pump, 'center 30%'], ['', BIMG.batch, 'center'], ['', BIMG.plant, 'center'], ['', BIMG.lab, 'center']];
+    const ICONS = ['M9 3h6v3H9z M7 4.5H5v16h14v-16h-2 M8.5 11h7 M8.5 15h4.5', 'M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9', 'M3 21V10l6 4v-4l6 4V5h6v16z M7 17h2 M12 17h2 M17 17h2', 'M2.5 7h11v9h-11z M13.5 10h4l3.5 3.5V16h-7.5 M6.5 19.5a1.8 1.8 0 1 0 0-.01 M17 19.5a1.8 1.8 0 1 0 0-.01', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5'];
+    const PL = [['alhufi', B + '94b4cc90355dd683cea712b3a93c2d6e.png', '#FFFFFF', '74px'], ['babtain', B + '5f4ec5764cff1decd2d55c0b6cc27f65.png', '#0C2350', '96px'], ['nibras', B + '1599f1a02089263340b437e7519917e3.png', '#FFFFFF', '74px'], ['binladin', B + 'cc0f08e1c918a3d8844a2d8db375e284.png', '#FFFFFF', '56px'], ['inmaa', B + '953e32fd7e4ae6aeb2f2edf987c0c697.png', '#FFFFFF', '58px'], ['aig', B + '07c2d644d7b0278e8ff191f43ce5e683.png', '#FFFFFF', '96px'], ['ansab', B + '7aa8a19eff73e95b24cb8c7827c725f8.png', '#FFFFFF', '64px']];
     const t = T[lang];
     const CB = { c34: 'd3cd04e11620e64bf22afd55ab4f7f49', c35: '5efe3c6eb44cd1be33d7ecdf6a44d4ac', c53: 'd315f347d8af1fc63ed677c2f194f96a', c95: '72a328e8d620d59c798bf1e045959e05', c33: 'b4124daa0e3acb3ed119ec751450e46e', c24: '0289f94c6fe44d921fd80bd8aca768cb', c21: '1c485bee0182bc614bed3bf75ef43ace', c23: '24418035b6ec388e47a070ae4dbb46c7', c26: 'd8d69163588bdaf6a8e402dd23aee392', c27: 'bbe94d34d6ccfe5414bb24a65de62e37', c28: '1fd75801b732f8e28ca25215ad8a7029', c29: '0427dc76f871f7e77e4a5ad3472b6f3a', c30: '436b26b224192ed6f0b1052c47175294', c42: 'e009d6b3f2d9a696e8666d88b8dcef72', c46: '263f1558599ce060f46f20cb07521d98', c49: 'af5c6527f6d8c1f8e5fc666062d5aa6b', c50: 'bae1f1c100783769dbed882a96c62eb3' };
     const CG = { q: ['c34', 'c35', 'c53', 'c95', 'c33', 'c24'], g: ['c21', 'c23', 'c26', 'c27', 'c28', 'c29', 'c30'], p: ['c42', 'c46', 'c49', 'c50'] };
@@ -745,7 +799,7 @@ class Component extends DCLogic {
     const certTabs = ['all', 'q', 'g', 'p'].map((id) => {
       const on = id === ctab;
       const n = id === 'all' ? allCerts.length : CG[id].length;
-      return { l: t.certTabs[id], n: ar ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n), on, bg: on ? '#1F4FE0' : 'transparent', fg: '#FFFFFF', bd: on ? '#1F4FE0' : 'rgba(255,255,255,.3)', pick: () => this.setState({ ctab: id }) };
+      return { l: t.certTabs[id], n: ar ? String(n).replace(/[0-9]/g, (d) => '0123456789'[d]) : String(n), on, bg: on ? '#1F4FE0' : 'transparent', fg: '#FFFFFF', bd: on ? '#1F4FE0' : 'rgba(255,255,255,.3)', pick: () => this.setState({ ctab: id }) };
     });
     const lbk = this.state.lb;
     const lb = lbk ? { show: true, img: 'assets/' + CB[lbk] + '.jpg', h: t.certs2[lbk][0] } : { show: false, img: '', h: '' };
@@ -770,7 +824,10 @@ class Component extends DCLogic {
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
       vidRef: this.vidRef, pourRef: this.pourRef,
-      cntCls: ar ? 'cnt-ar' : 'cnt-en', heroGrad: ar ? 'to left' : 'to right', porig: ar ? '100% 50%' : '0 50%', dx: ar ? '-6px' : '6px', arrowCh: ar ? '←' : '→',
+      bento: t.stats.slice(0, 5).map((x, i) => ({ to: x.to, suf: x.suf, l: x.l, k: x.k, img: bmeta[i][1], pos: bmeta[i][2], cls: bmeta[i][0] })),
+      steps: t.steps.map((x, i) => ({ n: x.n, h: x.h, p: x.p, ic: ICONS[i] })),
+      partners: PL.map(([k, id, bg, h], i) => ({ img: id, bg, h, n: t.ptNames[i] })),
+      cntCls: 'cnt-en', heroGrad: ar ? 'to left' : 'to right', porig: ar ? '100% 50%' : '0 50%', dx: ar ? '-6px' : '6px', arrowCh: ar ? '←' : '→',
       certItems, certTabs, lb, ringN: certItems.length, ringR: Math.max(300, Math.round(108 / Math.tan(Math.PI / Math.max(certItems.length, 3)))) + 'px', sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
       closeLb: () => this.setState({ lb: null }),
       toggle: () => this.setState({ lang: ar ? 'en' : 'ar' })
