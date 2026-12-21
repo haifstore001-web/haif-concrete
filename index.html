@@ -132,8 +132,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .partners{list-style:none;margin:0;padding:0;display:flex;gap:18px;width:max-content}
 .pmask:hover .partners{animation-play-state:paused}
 .pcard{flex:none;width:210px;height:110px;border-radius:18px;display:grid;place-items:center;padding:18px;box-sizing:border-box;box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
-.pcard img{max-width:84%;width:auto;height:auto;object-fit:contain;display:block}
-@media (max-width:560px){.pcard{width:160px;height:90px}}
+.pcard img{max-width:92%;width:auto;height:auto;object-fit:contain;display:block}
+.pgrid{list-style:none;margin:0 auto;padding:0 32px;max-width:1240px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.pgrid .pcard{width:calc((100% - 96px)/7);min-width:150px;height:124px;padding:14px;transition:transform .5s cubic-bezier(.16,.8,.2,1)}
+.pgrid .pcard:hover{transform:translateY(-4px)}
+@media (max-width:560px){.pgrid .pcard{width:calc(50% - 8px);min-width:0;height:100px}}
 .truck-in{animation:truckin 1.6s cubic-bezier(.16,.8,.2,1) .3s both}@keyframes truckin{from{opacity:0;transform:translateX(var(--tx,40px))}}@media (prefers-reduced-motion:reduce){.truck-in{animation:none}}
 .drift{animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(0,-24px,0) rotate(6deg)}}
@@ -180,7 +183,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 64px 16px 68px; overflow: clip; background: radial-gradient(ellipse at 50% 78%, rgba(31,79,224,.55) 0%, rgba(12,35,80,.9) 55%, #0A1B3D 100%); border: 1px solid rgba(157,184,255,.28); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
 <div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(157,184,255,.12); color: #C9D3E8; border: 1px solid rgba(157,184,255,.3); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600"><span style="position: relative; width: 8px; height: 8px"><span class="halo" style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span></span>{{t.mixerTag}}</span></div>
 <div style="position: relative; aspect-ratio: 924 / 401; margin-top: 34px">
-<img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset: -30% -20% auto; width: 140%; opacity: .22"><img src="assets/2437d9ff999464bc525faff8ae0d7150.png" alt="{{t.mixerAlt}}" class="truck-in" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 26px 24px rgba(0,0,0,.55))">
+<img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset: -30% -20% auto; width: 140%; opacity: .22"><img src="assets/2437d9ff999464bc525faff8ae0d7150.png" alt="{{t.mixerAlt}}" class="truck-in" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 26px 24px rgba(0,0,0,.55))"><canvas ref="{{drumRef}}" width="924" height="401" aria-hidden="true" class="truck-in" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
 </div>
 <div style="margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #FFFFFF; font-size: 14px">
 <template data-sc-for list="{{t.mixerFacts}}" as="mf" hint-placeholder-count="3"><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 20px; color: #8FAEFF">{{mf.v}}</span><span style="color: #C9D3E8">{{mf.l}}</span></span></template>
@@ -209,11 +212,9 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 
 <section id="partners" aria-label="{{t.ptK}}" style="position: relative; background: #0A1B3D; padding: 56px 0 60px; overflow: hidden; border-block: 1px solid rgba(157,184,255,.14)">
 <div style="max-width: 1240px; margin: 0 auto 28px; padding: 0 32px; display: flex; align-items: center; gap: 18px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px; white-space: nowrap">{{t.ptK}}</span><span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient({{heroGrad}}, rgba(157,184,255,.35), transparent)"></span></div>
-<div class="pmask">
-<ul class="partners" style="animation: {{marquee}} 42s linear infinite">
-<template data-sc-for list="{{partners}}" as="pt" hint-placeholder-count="14"><li class="pcard" style="background: {{pt.bg}}"><img src="{{pt.img}}" alt="{{pt.n}}" loading="lazy" style="max-height: {{pt.h}}"></li></template>
+<ul class="pgrid">
+<template data-sc-for list="{{partners}}" as="pt" hint-placeholder-count="7"><li class="pcard" style="background: {{pt.bg}}"><img src="{{pt.img}}" alt="{{pt.n}}" loading="lazy" style="max-height: {{pt.h}}"></li></template>
 </ul>
-</div>
 </section>
 
 <section id="about" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
@@ -556,6 +557,53 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: null };
+    this.drumRef = (cv) => {
+      if (!cv || cv._drum) return;
+      cv._drum = true;
+      const B = 'assets/';
+      const MAP = B + '4ee53861098158b01ade0e511736ada6.png', TEX = B + 'f66a64c45f433c320cec7bc93a21e6c1.png';
+      const load = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+      Promise.all([load(MAP), load(TEX)]).then(([mi, ti]) => {
+        const rd = (im) => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
+        const md = rd(mi), td = rd(ti);
+        const X0 = 312, w = md.width, h = md.height, TW = td.width, N = 720;
+        const idx = [], tid = [], sh = [];
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const o = (y * w + x) * 4;
+          if (md.data[o + 3] < 128) continue;
+          idx.push(y * w + x); tid.push(((md.data[o] << 8) | md.data[o + 1]) / 64 - 200); sh.push(md.data[o + 2]);
+        }
+        const tex = new Float32Array(TW * td.height);
+        for (let k = 0; k < tex.length; k++) tex[k] = td.data[k * 4] / 255;
+        const ctx = cv.getContext('2d');
+        const out = ctx.createImageData(w, h);
+        const NV = [0.098, 0.178, 0.347];
+        const n = idx.length, cols = new Int32Array(n);
+        for (let k = 0; k < n; k++) cols[k] = (idx[k] % w);
+        const draw = (shift) => {
+          const d = out.data;
+          for (let k = 0; k < n; k++) {
+            let t = (tid[k] - shift) % N; if (t < 0) t += N;
+            const t0 = t | 0, f = t - t0, row = cols[k] * TW;
+            const wv = tex[row + t0] * (1 - f) + tex[row + ((t0 + 1) % N)] * f;
+            const S = sh[k], o = idx[k] * 4;
+            d[o] = S * (1 - wv + wv * NV[0]); d[o + 1] = S * (1 - wv + wv * NV[1]); d[o + 2] = S * (1 - wv + wv * NV[2]); d[o + 3] = 255;
+          }
+          ctx.putImageData(out, X0, 0);
+        };
+        const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        let vis = true, t0 = null, raf = 0;
+        const loop = (ts) => {
+          if (t0 === null) t0 = ts;
+          draw(((ts - t0) / 1000) * 72);
+          raf = requestAnimationFrame(loop);
+        };
+        const sync = () => { cancelAnimationFrame(raf); if (vis && !(mq && mq.matches) && cv.isConnected) { t0 = null; raf = requestAnimationFrame(loop); } };
+        if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vis = es[0].isIntersecting; sync(); }).observe(cv);
+        if (mq) mq.addEventListener('change', sync);
+        sync();
+      }).catch(() => {});
+    };
     this.vidRef = (el) => {
       if (!el) return;
       el.muted = true; el.playsInline = true;
@@ -880,10 +928,10 @@ class Component extends DCLogic {
         ? { ...p, img: 'assets/5d150c329fe976302e52bf956e9f0b52.webp', fit: 'contain', pos: 'center bottom', pad: '18px 0 10px', bg: 'radial-gradient(ellipse at 50% 70%, #1F4FE0 0%, #0B2150 60%, #07152F 100%)' }
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
-      vidRef: this.vidRef, pourRef: this.pourRef,
+      vidRef: this.vidRef, drumRef: this.drumRef, pourRef: this.pourRef,
       bento: t.stats.slice(0, 5).map((x, i) => ({ to: x.to, suf: x.suf, l: x.l, k: x.k, img: bmeta[i][1], pos: bmeta[i][2], cls: bmeta[i][0] })),
       steps: t.steps.map((x, i) => ({ n: x.n, h: x.h, p: x.p, ic: ICONS[i] })),
-      partners: PL.concat(PL).map(([k, id, bg, h], i) => ({ img: id, bg, h: (parseInt(h) * .72) + 'px', n: t.ptNames[i % PL.length] })),
+      partners: PL.map(([k, id, bg, h], i) => ({ img: id, bg, h: parseInt(h) + 'px', n: t.ptNames[i] })),
       cntCls: 'cnt-en', heroGrad: ar ? 'to left' : 'to right', porig: ar ? '100% 50%' : '0 50%', dx: ar ? '-6px' : '6px', arrowCh: ar ? '←' : '→',
       certItems, certTabs, lb, ringN: certItems.length, ringR: Math.max(300, Math.round(108 / Math.tan(Math.PI / Math.max(certItems.length, 3)))) + 'px', sfn: "'IBM Plex Sans Arabic', 'Sukar', sans-serif",
       closeLb: () => this.setState({ lb: null }),
