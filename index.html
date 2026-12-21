@@ -34,7 +34,7 @@
 <style>
 @font-face{font-family:"Sukar";src:url(assets/e2736873d8c7f37dc5bd6d153cc718d4.ttf) format("truetype");font-weight:100 500;font-display:swap}
 @font-face{font-family:"Sukar";src:url(assets/c34c08f6b8e3e820b6f47ca82f7766c3.ttf) format("truetype");font-weight:600 900;font-display:swap}
-body{margin:0;background:#07152F}
+body{margin:0;background:#0E2C66}
 a{color:#FFFFFF;text-decoration:none}a:hover{color:#9DB8FF}
 @keyframes rise{from{opacity:0;transform:translateY(48px)}}@keyframes zoom{from{transform:scale(1.18)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -107,11 +107,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:reduce){.sketch path{stroke-dashoffset:0}}
 .glow{overflow:hidden}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:18px}
-.bcard{position:relative;border-radius:22px;border:1px solid rgba(157,184,255,.22);background:#0C2350;isolation:isolate}
+.bcard{position:relative;border-radius:22px;border:1px solid rgba(157,184,255,.22);background:#1A4290;isolation:isolate}
 .bcard.big{grid-column:span 2;grid-row:span 2}.bcard.wide{grid-column:span 2}
-.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.2s cubic-bezier(.16,.8,.2,1),opacity .6s;z-index:-1}
-.bcard:hover .bimg{transform:scale(1.06);opacity:.7}
-.bshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,47,.96) 8%,rgba(7,21,47,.55) 60%,rgba(7,21,47,.25));z-index:-1}
+.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform 1.2s cubic-bezier(.16,.8,.2,1),opacity .6s;z-index:-1}
+.bcard:hover .bimg{transform:scale(1.06);opacity:1}
+.bshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,47,.88) 6%,rgba(7,21,47,.35) 50%,rgba(7,21,47,0) 80%);z-index:-1}
 .bbody{position:absolute;inset:auto 0 0 0;padding:24px 26px;display:flex;flex-direction:column;gap:4px}
 .bk{color:#9DB8FF;font-size:14px;font-weight:600}
 .bnum{font-family:'Sukar',sans-serif;font-weight:700;font-size:52px;line-height:1.1;display:flex;align-items:baseline;gap:6px}
@@ -122,9 +122,9 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
 .steps::before{content:"";position:absolute;top:35px;inset-inline:10%;height:2px;background:linear-gradient(90deg,#1F4FE0,#9DB8FF,#1F4FE0);opacity:.5}
 .step{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
-.sdot{width:70px;height:70px;border-radius:50%;background:#1F4FE0;color:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 8px #0A1B3D,0 0 0 9px rgba(31,79,224,.25),0 18px 36px -12px rgba(31,79,224,.7);transition:transform .5s cubic-bezier(.16,.8,.2,1)}
+.sdot{width:70px;height:70px;border-radius:50%;background:#1F4FE0;color:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 8px #12357A,0 0 0 9px rgba(31,79,224,.25),0 18px 36px -12px rgba(31,79,224,.7);transition:transform .5s cubic-bezier(.16,.8,.2,1)}
 .step:hover .sdot{transform:translateY(-4px) scale(1.06)}
-.scard{align-self:stretch;background:#0C2350;border:1px solid rgba(157,184,255,.18);border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -34px rgba(0,0,0,.8);border-top:3px solid #1F4FE0;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
+.scard{align-self:stretch;background:#1A4290;border:1px solid rgba(157,184,255,.18);border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 50px -34px rgba(0,0,0,.8);border-top:3px solid #1F4FE0;transition:transform .5s cubic-bezier(.16,.8,.2,1),box-shadow .5s}
 .step:hover .scard{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(7,21,47,.45)}
 .snum{font-family:'Sukar',sans-serif;font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.4px #8FAEFF}
 @media (max-width:980px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{top:0;bottom:0;inset-inline-start:34px;inset-inline-end:auto;width:2px;height:auto}.step{flex-direction:row;align-items:flex-start}.sdot{flex:none}}
@@ -143,6 +143,20 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 @keyframes arcs{from{stroke-dashoffset:120}}
 .fan-arcs path{stroke-dasharray:120;animation:arcs 2s cubic-bezier(.6,.1,.3,1) both}
 @supports (animation-timeline: view()){.fan-img{animation:sweep linear both;animation-timeline:view();animation-range:entry 10% cover 45%}.fan-arcs path{animation:arcs linear both;animation-timeline:view();animation-range:entry 20% cover 50%}}
+@media (max-width:760px){
+section{padding-top:64px!important;padding-bottom:64px!important}
+#top{padding-top:110px!important;min-height:0!important;gap:36px!important}
+.m2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.m2>*{min-width:0}
+.m2 h3{font-size:16px!important}.m2 p,.m2 li{font-size:13.5px!important;line-height:1.7!important}
+.m2>div,.m2>article{padding:16px 14px!important}
+.bento{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:150px!important;gap:12px!important}
+.bcard.big{grid-column:span 2!important}.bbody{padding:14px 14px!important}.bnum{font-size:34px!important}.big .bnum{font-size:52px!important}.bl{font-size:12.5px!important;line-height:1.5!important}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.steps::before{display:none}.step{flex-direction:column!important}.scard{padding:16px 14px!important}
+.org3,.org5{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.org3>*:last-child:nth-child(odd),.org5>*:last-child:nth-child(odd){grid-column:span 2}
+.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -152,11 +166,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div id="app"></div>
 <noscript><p style="color:#fff;padding:24px;font-family:sans-serif">يرجى تفعيل JavaScript لعرض الموقع. Please enable JavaScript.</p></noscript>
 <template id="tpl">
-<div dir="{{dir}}" lang="{{lang}}" style="font-family: {{bf}}; color: #07152F; background: #FFFFFF; overflow-x: clip">
+<div dir="{{dir}}" lang="{{lang}}" style="font-family: {{bf}}; color: #0E2C66; background: #FFFFFF; overflow-x: clip">
 
-<header style="position: relative; background-color: #07152F; color: #FFFFFF; overflow: hidden">
-<img class="par" src="assets/3c836235bc6e000fa91bce06756db2e6.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; opacity: .42">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,21,47,.55) 0%, rgba(7,21,47,.78) 55%, #07152F 100%), linear-gradient({{heroGrad}}, rgba(7,21,47,.9) 0%, rgba(7,21,47,.2) 70%)"></div>
+<header style="position: relative; background-color: #0E2C66; color: #FFFFFF; overflow: hidden">
+<img class="par" src="assets/3c836235bc6e000fa91bce06756db2e6.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; opacity: .7">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,36,86,.35) 0%, rgba(11,36,86,.45) 60%, #0E2C66 100%), linear-gradient({{heroGrad}}, rgba(11,36,86,.92) 0%, rgba(11,36,86,.55) 45%, rgba(11,36,86,0) 75%)"></div>
 <div class="progress" aria-hidden="true" style="transform-origin: {{porig}}"></div>
 <img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset-inline-start: -80px; bottom: -60px; width: 900px; opacity: .16">
 <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 80px 80px"></div>
@@ -177,7 +191,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="rise d4" style="display: flex; align-items: center; gap: 16px; padding-top: 8px"><img src="assets/ba5de7626e739fb1dc87783e5ac46030.png" alt="{{t.visionAlt}}" style="height: 58px; width: auto; display: block"><span aria-hidden="true" style="width: 1px; height: 40px; background: rgba(255,255,255,.25)"></span><span style="font-size: 14px; line-height: 1.7; color: #C9D3E8; max-width: 260px">{{t.visionNote}}</span></div>
 </div>
 <div class="rise d3" style="flex: 1 1 520px; min-width: 0; position: relative">
-<div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 64px 16px 68px; overflow: clip; background: radial-gradient(ellipse at 50% 78%, rgba(31,79,224,.55) 0%, rgba(12,35,80,.9) 55%, #0A1B3D 100%); border: 1px solid rgba(157,184,255,.28); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
+<div style="position: relative; border-radius: 280px 280px 28px 28px; padding: 64px 16px 68px; overflow: clip; background: radial-gradient(ellipse at 50% 78%, rgba(31,79,224,.55) 0%, rgba(12,35,80,.9) 55%, #12357A 100%); border: 1px solid rgba(157,184,255,.28); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8)">
 <div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(157,184,255,.12); color: #C9D3E8; border: 1px solid rgba(157,184,255,.3); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600"><span style="position: relative; width: 8px; height: 8px"><span class="halo" style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span><span style="position: absolute; inset: 0; border-radius: 999px; background: #6F95FF"></span></span>{{t.mixerTag}}</span></div>
 <div style="position: relative; aspect-ratio: 924 / 401; margin-top: 34px">
 <img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset: -30% -20% auto; width: 140%; opacity: .22"><img src="assets/2437d9ff999464bc525faff8ae0d7150.png" alt="{{t.mixerAlt}}" class="truck-in" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 26px 24px rgba(0,0,0,.55))"><canvas ref="{{drumRef}}" width="924" height="401" aria-hidden="true" class="truck-in" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
@@ -186,12 +200,12 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <template data-sc-for list="{{t.mixerFacts}}" as="mf" hint-placeholder-count="3"><span style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: {{hf}}; font-weight: 700; font-size: 20px; color: #8FAEFF">{{mf.v}}</span><span style="color: #C9D3E8">{{mf.l}}</span></span></template>
 </div>
 </div>
-<div style="position: absolute; bottom: -28px; inset-inline-start: 28px; background: #FFFFFF; color: #07152F; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; animation: bob 6s ease-in-out infinite; box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); border: 1px solid #E1E6F2"><span style="width: 40px; height: 40px; border-radius: 12px; background: #1F4FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 15px">ISO 9001:2015</span><span style="font-size: 13px; color: #4A5670">{{t.isoShort}}</span></span></div>
+<div style="position: absolute; bottom: -28px; inset-inline-start: 28px; background: #FFFFFF; color: #0E2C66; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; animation: bob 6s ease-in-out infinite; box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); border: 1px solid #E1E6F2"><span style="width: 40px; height: 40px; border-radius: 12px; background: #1F4FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-family: 'Sukar', sans-serif; font-weight: 700; font-size: 15px">ISO 9001:2015</span><span style="font-size: 13px; color: #4A5670">{{t.isoShort}}</span></span></div>
 </div>
 </div>
 </header>
 
-<section id="figures" aria-label="{{t.figK}}" style="position: relative; background: #07152F; color: #FFFFFF; padding: 40px 32px 150px; overflow: clip">
+<section id="figures" aria-label="{{t.figK}}" style="position: relative; background: #0E2C66; color: #FFFFFF; padding: 40px 32px 150px; overflow: clip">
 <img src="assets/c4c5cee06efd3aa3eac917358bf72baf.svg" alt="" aria-hidden="true" style="position: absolute; inset-inline-start: -160px; top: 20px; width: 640px; opacity: .22; animation: spin 140s linear infinite">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 12px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.figK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 42px); line-height: 1.35; font-weight: 700">{{t.figH}}</h2></div>
@@ -207,7 +221,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="partners" aria-label="{{t.ptK}}" style="position: relative; background: #0A1B3D; padding: 56px 0 60px; overflow: hidden; border-block: 1px solid rgba(157,184,255,.14)">
+<section id="partners" aria-label="{{t.ptK}}" style="position: relative; background: #12357A; padding: 56px 0 60px; overflow: hidden; border-block: 1px solid rgba(157,184,255,.14)">
 <div style="max-width: 1240px; margin: 0 auto 28px; padding: 0 32px; display: flex; align-items: center; gap: 18px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px; white-space: nowrap">{{t.ptK}}</span><span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient({{heroGrad}}, rgba(157,184,255,.35), transparent)"></span></div>
 <div class="pmask">
 <ul class="partners" style="animation: {{marquee}} 42s linear infinite">
@@ -238,7 +252,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <template data-sc-for list="{{products}}" as="p" hint-placeholder-count="3">
-<div class="card reveal" style="background: #FFFFFF; color: #07152F; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div class="card reveal" style="background: #FFFFFF; color: #0E2C66; border: 1px solid #E1E6F2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <div class="ph" style="aspect-ratio: 4 / 3; background: {{p.bg}}"><img src="{{p.img}}" alt="{{p.title}}" style="width: 100%; height: 100%; object-fit: {{p.fit}}; object-position: {{p.pos}}; box-sizing: border-box; padding: {{p.pad}}; display: block"></div>
 <div style="padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 12px"><span style="color: #1F4FE0; font-size: 14px; font-weight: 600">{{p.tag}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 24px; font-weight: 700">{{p.title}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.85; color: #4A5670">{{p.body}}</p></div>
 </div>
@@ -247,14 +261,14 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="materials" style="position: relative; background: #07152F; color: #FFFFFF; padding: 120px 32px; overflow: clip">
+<section id="materials" style="position: relative; background: #0E2C66; color: #FFFFFF; padding: 120px 32px; overflow: clip">
 <img src="assets/c4c5cee06efd3aa3eac917358bf72baf.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset-inline-end: -160px; top: -120px; width: 620px; opacity: .22">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
 <div class="reveal" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.matK}}</span>
 <h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.matH}}</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B8C3DA">{{t.matP}}</p>
-<ul style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<ul class="m2" style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
 <template data-sc-for list="{{t.matList}}" as="m" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 12px; border: 1px solid rgba(157,184,255,.2); border-radius: 14px; padding: 14px 16px; font-size: 15px; background: rgba(12,35,80,.6)"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #1F4FE0; transform: rotate(45deg); flex: none"></span>{{m}}</li></template>
 </ul>
 </div>
@@ -267,7 +281,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="process" style="position: relative; background: #0A1B3D; color: #FFFFFF; padding: 130px 32px; overflow: clip">
+<section id="process" style="position: relative; background: #12357A; color: #FFFFFF; padding: 130px 32px; overflow: clip">
 <img src="assets/1722709ddac261de22fc681b74185fc8.svg" alt="" aria-hidden="true" class="drift" style="position: absolute; inset-inline-end: -60px; top: 10px; width: 760px; opacity: .2">
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 720px"><span style="color: #8FAEFF; font-weight: 600; font-size: 15px">{{t.prK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.prH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #B8C3DA">{{t.prP}}</p></div>
@@ -282,16 +296,16 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="equipment" style="background: #07152F; color: #FFFFFF; padding: 120px 32px; position: relative; overflow: hidden">
+<section id="equipment" style="background: #0E2C66; color: #FFFFFF; padding: 120px 32px; position: relative; overflow: hidden">
 <svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset-inline-end: -180px; top: -120px; width: 620px; height: 620px; opacity: .45; animation: spin 90s linear infinite"><circle cx="300" cy="300" r="280" fill="none" stroke="#1F4FE0" stroke-width="1" stroke-dasharray="2 10"></circle><circle cx="300" cy="300" r="200" fill="none" stroke="#1F4FE0" stroke-width="1"></circle></svg>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div class="reveal" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px"><span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.eqK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.eqH}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.9; color: #C9D3E8">{{t.eqP}}</p></div>
 <div class="reveal" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 26px; padding: 24px"><img src="assets/7f5aee5821f923860b3b81b7af1d3731.jpg" alt="{{t.batchAlt}}" style="width: 100%; height: auto; display: block"></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: 24px; overflow: hidden">
+<div class="m2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: 24px; overflow: hidden">
 <template data-sc-for list="{{t.equip}}" as="e" hint-placeholder-count="9">
-<div class="reveal" style="background: #07152F; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Sukar', sans-serif; font-size: 44px; font-weight: 700; color: #6F95FF; line-height: 1">{{e.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{e.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #C9D3E8">{{e.p}}</p></div>
+<div class="reveal" style="background: #0E2C66; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Sukar', sans-serif; font-size: 44px; font-weight: 700; color: #6F95FF; line-height: 1">{{e.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{e.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #C9D3E8">{{e.p}}</p></div>
 </template>
 </div>
 </div>
@@ -306,12 +320,12 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.4; font-weight: 700">{{t.orgH}}</h2>
 <p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.9; color: #4A5670">{{t.orgP}}</p>
 </div>
-<div class="ph wide-only" style="flex: 0 0 200px; height: 240px; border-radius: 999px 999px 24px 24px; border: 6px solid #FFFFFF; box-shadow: 0 30px 60px -30px rgba(7,21,47,.5); background: #0C2350"><img src="assets/8a9113541ee1b0020f2ccbb2b5d4d975.jpg" alt="{{t.engAlt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></div>
+<div class="ph wide-only" style="flex: 0 0 200px; height: 240px; border-radius: 999px 999px 24px 24px; border: 6px solid #FFFFFF; box-shadow: 0 30px 60px -30px rgba(7,21,47,.5); background: #1A4290"><img src="assets/8a9113541ee1b0020f2ccbb2b5d4d975.jpg" alt="{{t.engAlt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></div>
 </div>
 
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; justify-content: center">
-<div class="pop" style="position: relative; display: flex; align-items: center; gap: 14px; background: #07152F; color: #FFFFFF; border-radius: 20px; padding: 18px 30px; box-shadow: 0 30px 60px -30px rgba(7,21,47,.7)">
+<div class="pop" style="position: relative; display: flex; align-items: center; gap: 14px; background: #0E2C66; color: #FFFFFF; border-radius: 20px; padding: 18px 30px; box-shadow: 0 30px 60px -30px rgba(7,21,47,.7)">
 <span style="width: 44px; height: 44px; border-radius: 14px; background: #1F4FE0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
 <span style="display: flex; flex-direction: column; line-height: 1.4"><span style="font-size: 13px; color: #9DB8FF">{{t.org.topK}}</span><span style="font-family: {{hf}}; font-size: 22px; font-weight: 700">{{t.org.top}}</span></span>
 </div>
@@ -354,7 +368,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <section aria-label="{{t.galK}}" style="padding: 96px 0; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; gap: 40px">
 <div class="reveal" style="max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><span style="color: #8FAEFF; font-weight: 600; font-size: 15px">{{t.galK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(28px, 3vw, 40px); line-height: 1.35; font-weight: 700">{{t.galH}}</h2></div>
 <div style="display: flex; width: max-content; gap: 20px; animation: {{marquee}} 60s linear infinite">
-<template data-sc-for list="{{gallery}}" as="g" hint-placeholder-count="12"><div class="ph" style="width: 380px; height: 280px; border-radius: 22px; flex: none; background: #0C2350"><img src="{{g.src}}" alt="{{g.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></template>
+<template data-sc-for list="{{gallery}}" as="g" hint-placeholder-count="12"><div class="ph" style="width: 380px; height: 280px; border-radius: 22px; flex: none; background: #1A4290"><img src="{{g.src}}" alt="{{g.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></template>
 </div>
 </section>
 
@@ -366,7 +380,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.qH}}</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.9; color: #4A5670">{{t.qP}}</p>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<template data-sc-for list="{{t.qSteps}}" as="q" hint-placeholder-count="3"><div style="display: flex; gap: 16px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #07152F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">{{q.n}}</span><span style="font-size: 16px; line-height: 1.85; color: #2B3550">{{q.p}}</span></div></template>
+<template data-sc-for list="{{t.qSteps}}" as="q" hint-placeholder-count="3"><div style="display: flex; gap: 16px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E1E6F2; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #0E2C66; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">{{q.n}}</span><span style="font-size: 16px; line-height: 1.85; color: #2B3550">{{q.p}}</span></div></template>
 </div>
 </div>
 <div class="reveal" style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
@@ -375,13 +389,13 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="ph" style="border-radius: 22px; aspect-ratio: 4 / 3; background: #DDE4F3"><img src="assets/7c51a2b1f4913a01342d43bb6fbe30ed.jpg" alt="{{t.labAlt3}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<template data-sc-for list="{{t.certs}}" as="c" hint-placeholder-count="4"><div class="card glow reveal" style="background: #07152F; color: #FFFFFF; border: 1px solid #07152F; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: {{hf}}; font-size: 21px; font-weight: 700; line-height: 1.5">{{c.h}}</div><div style="color: #C9D3E8; font-size: 15px; line-height: 1.75">{{c.p}}</div></div></template>
+<div class="m2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<template data-sc-for list="{{t.certs}}" as="c" hint-placeholder-count="4"><div class="card glow reveal" style="background: #0E2C66; color: #FFFFFF; border: 1px solid #0E2C66; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: {{hf}}; font-size: 21px; font-weight: 700; line-height: 1.5">{{c.h}}</div><div style="color: #C9D3E8; font-size: 15px; line-height: 1.75">{{c.p}}</div></div></template>
 </div>
 </div>
 </section>
 
-<section id="certificates" style="position: relative; background: #07152F; color: #FFFFFF; padding: 120px 32px; overflow: clip">
+<section id="certificates" style="position: relative; background: #0E2C66; color: #FFFFFF; padding: 120px 32px; overflow: clip">
 <svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset-inline-start: -200px; top: -160px; width: 600px; height: 600px; opacity: .4; animation: spin 110s linear infinite"><circle cx="300" cy="300" r="280" fill="none" stroke="#1F4FE0" stroke-width="1" stroke-dasharray="2 10"></circle><circle cx="300" cy="300" r="200" fill="none" stroke="#1F4FE0" stroke-width="1"></circle></svg>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
@@ -393,7 +407,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="ring-wrap reveal" aria-label="{{t.certK}}" role="group">
 <div class="ring" style="--n: {{ringN}}; --r: {{ringR}}">
 <template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
-<button type="button" class="ring-item card glow" onClick="{{c.open}}" aria-label="{{c.aria}}" style="--rot: {{c.rot}}; text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.25); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF; font: inherit; cursor: zoom-in; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)">
+<button type="button" class="ring-item card glow" onClick="{{c.open}}" aria-label="{{c.aria}}" style="--rot: {{c.rot}}; text-align: start; background: #1A4290; border: 1px solid rgba(157,184,255,.25); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 10px; color: #FFFFFF; font: inherit; cursor: zoom-in; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)">
 <span style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 10px; overflow: hidden; background: #FFFFFF"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
 <span style="font-family: {{hf}}; font-size: 14px; font-weight: 700; line-height: 1.5; padding: 0 4px 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">{{c.h}}</span>
 </button>
@@ -402,7 +416,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 <div class="cert-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
 <template data-sc-for list="{{certItems}}" as="c" hint-placeholder-count="8">
-<button type="button" class="card glow pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #0C2350; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
+<button type="button" class="card glow pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="text-align: start; background: #1A4290; border: 1px solid rgba(157,184,255,.2); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF; font: inherit; cursor: zoom-in">
 <span class="ph" style="display: block; width: 100%; aspect-ratio: 760 / 1074; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(0,0,0,.8)"><img src="{{c.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></span>
 <span style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px 4px"><span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #9DB8FF; background: rgba(31,79,224,.25); border-radius: 999px; padding: 3px 10px">{{c.tag}}</span><span style="font-family: {{hf}}; font-size: 17px; font-weight: 700; line-height: 1.5">{{c.h}}</span><span style="font-size: 14px; color: #C9D3E8; line-height: 1.6">{{c.by}}</span></span>
 </button>
@@ -422,7 +436,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 
 <section id="values" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 48px">
 <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center"><span style="color: #1F4FE0; font-weight: 600; font-size: 15px">{{t.valK}}</span><h2 style="margin: 0; font-family: {{hf}}; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; font-weight: 700">{{t.valH}}</h2></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
+<div class="m2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
 <template data-sc-for list="{{t.values}}" as="v" hint-placeholder-count="5"><div class="card glow reveal" style="border: 1px solid #E1E6F2; border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Sukar', sans-serif; color: #1F4FE0; font-weight: 700; font-size: 15px">{{v.n}}</span><h3 style="margin: 0; font-family: {{hf}}; font-size: 19px; font-weight: 700; line-height: 1.5">{{v.h}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.8; color: #4A5670">{{v.p}}</p></div></template>
 </div>
 </section>
@@ -438,7 +452,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 </div>
 </section>
 
-<section id="contact" style="background: #07152F; color: #FFFFFF; padding: 120px 32px 64px">
+<section id="contact" style="background: #0E2C66; color: #FFFFFF; padding: 120px 32px 64px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
 <div class="reveal" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <span style="color: #9DB8FF; font-weight: 600; font-size: 15px">{{t.cK}}</span>
@@ -450,9 +464,9 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div>{{t.mailL}} <a href="mailto:dop.ksa@gmail.com" dir="ltr" style="unicode-bidi: isolate">dop.ksa@gmail.com</a></div>
 </div>
 </div>
-<form class="reveal" style="flex: 1 1 520px; min-width: 0; background: #0C2350; border-radius: 26px; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<template data-sc-for list="{{t.fields}}" as="fl" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{fl.l}}<input type="{{fl.type}}" style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"></label></template>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{t.typeL}}<select style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #07152F; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"><template data-sc-for list="{{t.types}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></template></select></label>
+<form class="reveal" style="flex: 1 1 520px; min-width: 0; background: #1A4290; border-radius: 26px; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<template data-sc-for list="{{t.fields}}" as="fl" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{fl.l}}<input type="{{fl.type}}" style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #0E2C66; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"></label></template>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D3E8">{{t.typeL}}<select style="height: 50px; border-radius: 12px; border: 1px solid #2A417A; background: #0E2C66; color: #FFFFFF; padding: 0 16px; font: inherit; font-size: 15px"><template data-sc-for list="{{t.types}}" as="o" hint-placeholder-count="3"><option>{{o}}</option></template></select></label>
 <button class="btn" type="button" style="grid-column: 1 / -1; height: 56px; border: 0; border-radius: 999px; background: #1F4FE0; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">{{t.send}}</button>
 </form>
 </div>
@@ -892,7 +906,7 @@ class Component extends DCLogic {
     const BIMG = { fleet: B + '65f9fdd7463b067b6e11c4070b8fe1d4.jpg', pump: B + '94d5ed909e1341d732a76645a505ef69.jpg', plant: B + 'f8d47b5e62180b0549601cc8098e9131.jpg', batch: B + '02316ac4c8fa6761256206d0e6d0ca4b.jpg', truck: B + '3c836235bc6e000fa91bce06756db2e6.jpg', lab: B + '52a936aa706236c52b4c6cede81a87ce.jpg' };
     const bmeta = [['big', BIMG.fleet, 'center 60%'], ['', BIMG.pump, 'center 30%'], ['', BIMG.batch, 'center'], ['', BIMG.plant, 'center'], ['', BIMG.lab, 'center']];
     const ICONS = ['M9 3h6v3H9z M7 4.5H5v16h14v-16h-2 M8.5 11h7 M8.5 15h4.5', 'M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9', 'M3 21V10l6 4v-4l6 4V5h6v16z M7 17h2 M12 17h2 M17 17h2', 'M2.5 7h11v9h-11z M13.5 10h4l3.5 3.5V16h-7.5 M6.5 19.5a1.8 1.8 0 1 0 0-.01 M17 19.5a1.8 1.8 0 1 0 0-.01', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5'];
-    const PL = [['alhufi', B + '94b4cc90355dd683cea712b3a93c2d6e.png', '#FFFFFF', '74px'], ['babtain', B + '5f4ec5764cff1decd2d55c0b6cc27f65.png', '#0C2350', '96px'], ['nibras', B + '1599f1a02089263340b437e7519917e3.png', '#FFFFFF', '74px'], ['binladin', B + 'cc0f08e1c918a3d8844a2d8db375e284.png', '#FFFFFF', '56px'], ['inmaa', B + '953e32fd7e4ae6aeb2f2edf987c0c697.png', '#FFFFFF', '58px'], ['aig', B + '07c2d644d7b0278e8ff191f43ce5e683.png', '#FFFFFF', '96px'], ['ansab', B + '7aa8a19eff73e95b24cb8c7827c725f8.png', '#FFFFFF', '64px']];
+    const PL = [['alhufi', B + '94b4cc90355dd683cea712b3a93c2d6e.png', '#FFFFFF', '74px'], ['babtain', B + '5f4ec5764cff1decd2d55c0b6cc27f65.png', '#1A4290', '96px'], ['nibras', B + '1599f1a02089263340b437e7519917e3.png', '#FFFFFF', '74px'], ['binladin', B + 'cc0f08e1c918a3d8844a2d8db375e284.png', '#FFFFFF', '56px'], ['inmaa', B + '953e32fd7e4ae6aeb2f2edf987c0c697.png', '#FFFFFF', '58px'], ['aig', B + '07c2d644d7b0278e8ff191f43ce5e683.png', '#FFFFFF', '96px'], ['ansab', B + '7aa8a19eff73e95b24cb8c7827c725f8.png', '#FFFFFF', '64px']];
     const t = T[lang];
     const CB = { c34: 'd3cd04e11620e64bf22afd55ab4f7f49', c35: '5efe3c6eb44cd1be33d7ecdf6a44d4ac', c53: 'd315f347d8af1fc63ed677c2f194f96a', c95: '72a328e8d620d59c798bf1e045959e05', c33: 'b4124daa0e3acb3ed119ec751450e46e', c24: '0289f94c6fe44d921fd80bd8aca768cb', c21: '1c485bee0182bc614bed3bf75ef43ace', c23: '24418035b6ec388e47a070ae4dbb46c7', c26: 'd8d69163588bdaf6a8e402dd23aee392', c27: 'bbe94d34d6ccfe5414bb24a65de62e37', c28: '1fd75801b732f8e28ca25215ad8a7029', c29: '0427dc76f871f7e77e4a5ad3472b6f3a', c30: '436b26b224192ed6f0b1052c47175294', c42: 'e009d6b3f2d9a696e8666d88b8dcef72', c46: '263f1558599ce060f46f20cb07521d98', c49: 'af5c6527f6d8c1f8e5fc666062d5aa6b', c50: 'bae1f1c100783769dbed882a96c62eb3' };
     const CG = { q: ['c34', 'c35', 'c53', 'c95', 'c33', 'c24'], g: ['c21', 'c23', 'c26', 'c27', 'c28', 'c29', 'c30'], p: ['c42', 'c46', 'c49', 'c50'] };
@@ -918,13 +932,13 @@ class Component extends DCLogic {
       hlh: ar ? '1.35' : '1.12',
       track: ar ? '0' : '-0.5px',
       l2: [
-        { ...t.org.acc, n: 'A', bg: '#FFFFFF', fg: '#07152F', bd: '#E1E6F2', chip: '#EEF2FB', chipFg: '#1F3A8A' },
+        { ...t.org.acc, n: 'A', bg: '#FFFFFF', fg: '#0E2C66', bd: '#E1E6F2', chip: '#EEF2FB', chipFg: '#1F3A8A' },
         { ...t.org.fac, n: 'B', bg: '#1F4FE0', fg: '#FFFFFF', bd: '#1F4FE0', chip: 'rgba(255,255,255,.16)', chipFg: '#FFFFFF' },
-        { ...t.org.qc, n: 'C', bg: '#FFFFFF', fg: '#07152F', bd: '#E1E6F2', chip: '#EEF2FB', chipFg: '#1F3A8A' }
+        { ...t.org.qc, n: 'C', bg: '#FFFFFF', fg: '#0E2C66', bd: '#E1E6F2', chip: '#EEF2FB', chipFg: '#1F3A8A' }
       ],
       marquee: ar ? 'slide-rtl' : 'slide-ltr',
       products: t.products.map((p, i) => i === 2
-        ? { ...p, img: 'assets/5d150c329fe976302e52bf956e9f0b52.webp', fit: 'contain', pos: 'center bottom', pad: '18px 0 10px', bg: 'radial-gradient(ellipse at 50% 70%, #1F4FE0 0%, #0B2150 60%, #07152F 100%)' }
+        ? { ...p, img: 'assets/5d150c329fe976302e52bf956e9f0b52.webp', fit: 'contain', pos: 'center bottom', pad: '18px 0 10px', bg: 'radial-gradient(ellipse at 50% 70%, #1F4FE0 0%, #0B2150 60%, #0E2C66 100%)' }
         : { ...p, img: prodImgs[i], fit: 'cover', pos: 'center 35%', pad: '0', bg: '#DDE4F3' }),
       gallery: g.concat(g).map(([src]) => ({ src, alt: galAlt })),
       vidRef: this.vidRef, drumRef: this.drumRef, pourRef: this.pourRef,
